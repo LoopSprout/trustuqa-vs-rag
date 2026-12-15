@@ -1,0 +1,32 @@
+{
+  "experiment": "TrustUQA vs mainstream retrieval QA (controlled synthetic benchmark)",
+  "date": "2026-12-15",
+  "llm_models": ["qwen2.5:3b-instruct (primary)", "qwen2.5:1.5b-instruct (scale check)"],
+  "llm_model": "qwen2.5:3b-instruct",
+  "embedding_model": "bge-m3",
+  "temperature": 0.0,
+  "num_ctx": 4096,
+  "n_questions": 65,
+  "n_answerable": 57,
+  "n_unanswerable": 8,
+  "by_source": {"table": 27, "kg": 21, "tkg": 17},
+  "n_evidence_units": 113,
+  "rag_top_k": 5,
+  "iterative_rag_max_context": 10,
+  "trustuqa_max_attempts": 2,
+  "trustuqa_max_tokens_query_gen": 300,
+  "rag_max_tokens_answer": 64,
+  "bootstrap_resamples": 2000,
+  "seed": 42,
+  "methods": [
+    "LLM-Direct",
+    "BM25-RAG",
+    "Dense-RAG",
+    "Hybrid-RAG",
+    "Iterative-RAG",
+    "RAG-OracleContext",
+    "TrustUQA-LLM",
+    "TrustUQA-OracleQuery"
+  ],
+  "vendor_commit": "c54e2c5"
+}

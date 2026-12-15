@@ -1,0 +1,25 @@
+{
+  "model": "qwen2.5:3b-instruct",
+  "embed_model": "bge-m3",
+  "methods": [
+    "BM25-RAG",
+    "Dense-RAG",
+    "Hybrid-RAG",
+    "Iterative-RAG",
+    "RAG-OracleContext",
+    "LLM-Direct",
+    "TrustUQA-OracleQuery",
+    "TrustUQA-LLM"
+  ],
+  "n_questions": 65,
+  "limit": 0,
+  "k": 5,
+  "max_attempts": 2,
+  "elapsed_sec": 141.3,
+  "client_stats": {
+    "calls": 531,
+    "prompt_tokens": 207085,
+    "completion_tokens": 7343,
+    "latency": 140.49404311180115
+  }
+}

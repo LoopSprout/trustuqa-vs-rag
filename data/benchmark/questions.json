@@ -1,0 +1,1602 @@
+[
+  {
+    "id": "tab_books_01",
+    "source": "table",
+    "source_id": "books",
+    "category": "lookup_by_category",
+    "question": "体裁是推理的书有哪些？",
+    "answerable": true,
+    "gold_answer": [
+      "雾港迷踪",
+      "银月谜案"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "table:books:row:10",
+      "table:books:row:4"
+    ],
+    "gold_queries": [
+      "get_information(relation='体裁', tail_entity='推理')"
+    ],
+    "target_type": "书名",
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_books_02",
+    "source": "table",
+    "source_id": "books",
+    "category": "lookup_by_number",
+    "question": "出版年大于 2005 年的书有哪些？",
+    "answerable": true,
+    "gold_answer": [
+      "星海彼岸",
+      "风起云间",
+      "万物简录",
+      "银河信使",
+      "银月谜案",
+      "量子微光"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "table:books:row:1",
+      "table:books:row:10",
+      "table:books:row:12",
+      "table:books:row:5",
+      "table:books:row:7",
+      "table:books:row:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='出版年', tail_entity>'2005')"
+    ],
+    "target_type": "书名",
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_books_03",
+    "source": "table",
+    "source_id": "books",
+    "category": "multi_condition",
+    "question": "体裁是科幻且出版年大于 2005 年的书有哪些？",
+    "answerable": true,
+    "gold_answer": [
+      "星海彼岸",
+      "银河信使"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "table:books:row:1",
+      "table:books:row:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='体裁', tail_entity='科幻', key='出版年', value>'2005')"
+    ],
+    "target_type": "书名",
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_books_04",
+    "source": "table",
+    "source_id": "books",
+    "category": "count",
+    "question": "体裁是小说的书有多少本？",
+    "answerable": true,
+    "gold_answer": [
+      "5"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "table:books:row:11",
+      "table:books:row:2",
+      "table:books:row:3",
+      "table:books:row:5",
+      "table:books:row:8"
+    ],
+    "gold_queries": [
+      "get_information(relation='体裁', tail_entity='小说')",
+      "count(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_books_05",
+    "source": "table",
+    "source_id": "books",
+    "category": "max",
+    "question": "所有书籍中最高的评分是多少？",
+    "answerable": true,
+    "gold_answer": [
+      "9.4"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "table:books:row:1",
+      "table:books:row:10",
+      "table:books:row:11",
+      "table:books:row:12",
+      "table:books:row:2",
+      "table:books:row:3",
+      "table:books:row:4",
+      "table:books:row:5",
+      "table:books:row:6",
+      "table:books:row:7",
+      "table:books:row:8",
+      "table:books:row:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='评分')",
+      "max(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_books_06",
+    "source": "table",
+    "source_id": "books",
+    "category": "min",
+    "question": "所有书籍中最少的页数是多少？",
+    "answerable": true,
+    "gold_answer": [
+      "191"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "table:books:row:1",
+      "table:books:row:10",
+      "table:books:row:11",
+      "table:books:row:12",
+      "table:books:row:2",
+      "table:books:row:3",
+      "table:books:row:4",
+      "table:books:row:5",
+      "table:books:row:6",
+      "table:books:row:7",
+      "table:books:row:8",
+      "table:books:row:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='页数')",
+      "min(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_books_07",
+    "source": "table",
+    "source_id": "books",
+    "category": "mean",
+    "question": "所有书籍的平均页数是多少？",
+    "answerable": true,
+    "gold_answer": [
+      "360.58"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "table:books:row:1",
+      "table:books:row:10",
+      "table:books:row:11",
+      "table:books:row:12",
+      "table:books:row:2",
+      "table:books:row:3",
+      "table:books:row:4",
+      "table:books:row:5",
+      "table:books:row:6",
+      "table:books:row:7",
+      "table:books:row:8",
+      "table:books:row:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='页数')",
+      "mean(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.05,
+    "notes": ""
+  },
+  {
+    "id": "tab_books_08",
+    "source": "table",
+    "source_id": "books",
+    "category": "negation_count",
+    "question": "不是小说的书有多少本？",
+    "answerable": true,
+    "gold_answer": [
+      "7"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "table:books:row:1",
+      "table:books:row:10",
+      "table:books:row:11",
+      "table:books:row:12",
+      "table:books:row:2",
+      "table:books:row:3",
+      "table:books:row:4",
+      "table:books:row:5",
+      "table:books:row:6",
+      "table:books:row:7",
+      "table:books:row:8",
+      "table:books:row:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='体裁', tail_entity='小说')",
+      "set_negation(set='output_of_query1')",
+      "count(set='output_of_query2')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_books_09",
+    "source": "table",
+    "source_id": "books",
+    "category": "unanswerable",
+    "question": "《星海彼岸》的译者是谁？",
+    "answerable": false,
+    "gold_answer": [
+      "无法回答"
+    ],
+    "gold_type": "unanswerable",
+    "gold_evidence": [],
+    "gold_queries": [],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_emp_01",
+    "source": "table",
+    "source_id": "employees",
+    "category": "lookup_by_category",
+    "question": "部门是产品部的员工有哪些？",
+    "answerable": true,
+    "gold_answer": [
+      "刘洋",
+      "陈静",
+      "孙悦"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "table:employees:row:11",
+      "table:employees:row:4",
+      "table:employees:row:5"
+    ],
+    "gold_queries": [
+      "get_information(relation='部门', tail_entity='产品部')"
+    ],
+    "target_type": "姓名",
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_emp_02",
+    "source": "table",
+    "source_id": "employees",
+    "category": "lookup_by_number",
+    "question": "薪资高于 30000 的员工有哪些？",
+    "answerable": true,
+    "gold_answer": [
+      "张伟",
+      "李娜",
+      "陈静",
+      "赵敏",
+      "吴磊",
+      "马超"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "table:employees:row:1",
+      "table:employees:row:12",
+      "table:employees:row:2",
+      "table:employees:row:5",
+      "table:employees:row:7",
+      "table:employees:row:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='薪资', tail_entity>'30000')"
+    ],
+    "target_type": "姓名",
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_emp_03",
+    "source": "table",
+    "source_id": "employees",
+    "category": "multi_condition",
+    "question": "部门是研发部且薪资高于 30000 的员工有哪些？",
+    "answerable": true,
+    "gold_answer": [
+      "张伟",
+      "李娜",
+      "吴磊",
+      "马超"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "table:employees:row:1",
+      "table:employees:row:12",
+      "table:employees:row:2",
+      "table:employees:row:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='部门', tail_entity='研发部', key='薪资', value>'30000')"
+    ],
+    "target_type": "姓名",
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_emp_04",
+    "source": "table",
+    "source_id": "employees",
+    "category": "count",
+    "question": "部门是研发部的员工有多少人？",
+    "answerable": true,
+    "gold_answer": [
+      "5"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "table:employees:row:1",
+      "table:employees:row:12",
+      "table:employees:row:2",
+      "table:employees:row:3",
+      "table:employees:row:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='部门', tail_entity='研发部')",
+      "count(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_emp_05",
+    "source": "table",
+    "source_id": "employees",
+    "category": "max",
+    "question": "所有员工中最高的薪资是多少？",
+    "answerable": true,
+    "gold_answer": [
+      "55000"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "table:employees:row:1",
+      "table:employees:row:10",
+      "table:employees:row:11",
+      "table:employees:row:12",
+      "table:employees:row:2",
+      "table:employees:row:3",
+      "table:employees:row:4",
+      "table:employees:row:5",
+      "table:employees:row:6",
+      "table:employees:row:7",
+      "table:employees:row:8",
+      "table:employees:row:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='薪资')",
+      "max(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_emp_06",
+    "source": "table",
+    "source_id": "employees",
+    "category": "min",
+    "question": "所有员工中最低的薪资是多少？",
+    "answerable": true,
+    "gold_answer": [
+      "18000"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "table:employees:row:1",
+      "table:employees:row:10",
+      "table:employees:row:11",
+      "table:employees:row:12",
+      "table:employees:row:2",
+      "table:employees:row:3",
+      "table:employees:row:4",
+      "table:employees:row:5",
+      "table:employees:row:6",
+      "table:employees:row:7",
+      "table:employees:row:8",
+      "table:employees:row:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='薪资')",
+      "min(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_emp_07",
+    "source": "table",
+    "source_id": "employees",
+    "category": "mean",
+    "question": "所有员工的平均薪资是多少？",
+    "answerable": true,
+    "gold_answer": [
+      "32083.33"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "table:employees:row:1",
+      "table:employees:row:10",
+      "table:employees:row:11",
+      "table:employees:row:12",
+      "table:employees:row:2",
+      "table:employees:row:3",
+      "table:employees:row:4",
+      "table:employees:row:5",
+      "table:employees:row:6",
+      "table:employees:row:7",
+      "table:employees:row:8",
+      "table:employees:row:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='薪资')",
+      "mean(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.05,
+    "notes": ""
+  },
+  {
+    "id": "tab_emp_08",
+    "source": "table",
+    "source_id": "employees",
+    "category": "negation_count",
+    "question": "不是研发部的员工有多少人？",
+    "answerable": true,
+    "gold_answer": [
+      "7"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "table:employees:row:1",
+      "table:employees:row:10",
+      "table:employees:row:11",
+      "table:employees:row:12",
+      "table:employees:row:2",
+      "table:employees:row:3",
+      "table:employees:row:4",
+      "table:employees:row:5",
+      "table:employees:row:6",
+      "table:employees:row:7",
+      "table:employees:row:8",
+      "table:employees:row:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='部门', tail_entity='研发部')",
+      "set_negation(set='output_of_query1')",
+      "count(set='output_of_query2')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_emp_09",
+    "source": "table",
+    "source_id": "employees",
+    "category": "unanswerable",
+    "question": "张伟的毕业院校是哪所？",
+    "answerable": false,
+    "gold_answer": [
+      "无法回答"
+    ],
+    "gold_type": "unanswerable",
+    "gold_evidence": [],
+    "gold_queries": [],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_mov_01",
+    "source": "table",
+    "source_id": "movies",
+    "category": "lookup_by_category",
+    "question": "类型是科幻的电影有哪些？",
+    "answerable": true,
+    "gold_answer": [
+      "星海远征",
+      "梦之边境",
+      "时空回响"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "table:movies:row:1",
+      "table:movies:row:7",
+      "table:movies:row:8"
+    ],
+    "gold_queries": [
+      "get_information(relation='类型', tail_entity='科幻')"
+    ],
+    "target_type": "电影",
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_mov_02",
+    "source": "table",
+    "source_id": "movies",
+    "category": "lookup_by_number",
+    "question": "票房高于 10 亿的电影有哪些？",
+    "answerable": true,
+    "gold_answer": [
+      "星海远征",
+      "灵珠闹海",
+      "孤狼行动",
+      "微光之城",
+      "碧海突围"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "table:movies:row:1",
+      "table:movies:row:11",
+      "table:movies:row:4",
+      "table:movies:row:5",
+      "table:movies:row:6"
+    ],
+    "gold_queries": [
+      "get_information(relation='票房', tail_entity>'10')"
+    ],
+    "target_type": "电影",
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_mov_03",
+    "source": "table",
+    "source_id": "movies",
+    "category": "multi_condition",
+    "question": "类型是科幻且年份大于 2010 的电影有哪些？",
+    "answerable": true,
+    "gold_answer": [
+      "星海远征",
+      "时空回响"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "table:movies:row:1",
+      "table:movies:row:8"
+    ],
+    "gold_queries": [
+      "get_information(relation='类型', tail_entity='科幻', key='年份', value>'2010')"
+    ],
+    "target_type": "电影",
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_mov_04",
+    "source": "table",
+    "source_id": "movies",
+    "category": "count",
+    "question": "类型是喜剧的电影有多少部？",
+    "answerable": true,
+    "gold_answer": [
+      "3"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "table:movies:row:10",
+      "table:movies:row:12",
+      "table:movies:row:3"
+    ],
+    "gold_queries": [
+      "get_information(relation='类型', tail_entity='喜剧')",
+      "count(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_mov_05",
+    "source": "table",
+    "source_id": "movies",
+    "category": "max",
+    "question": "所有电影中最高的票房是多少？",
+    "answerable": true,
+    "gold_answer": [
+      "56.9"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "table:movies:row:1",
+      "table:movies:row:10",
+      "table:movies:row:11",
+      "table:movies:row:12",
+      "table:movies:row:2",
+      "table:movies:row:3",
+      "table:movies:row:4",
+      "table:movies:row:5",
+      "table:movies:row:6",
+      "table:movies:row:7",
+      "table:movies:row:8",
+      "table:movies:row:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='票房')",
+      "max(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_mov_06",
+    "source": "table",
+    "source_id": "movies",
+    "category": "min",
+    "question": "所有电影中最短的时长是多少？",
+    "answerable": true,
+    "gold_answer": [
+      "95"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "table:movies:row:1",
+      "table:movies:row:10",
+      "table:movies:row:11",
+      "table:movies:row:12",
+      "table:movies:row:2",
+      "table:movies:row:3",
+      "table:movies:row:4",
+      "table:movies:row:5",
+      "table:movies:row:6",
+      "table:movies:row:7",
+      "table:movies:row:8",
+      "table:movies:row:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='时长')",
+      "min(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_mov_07",
+    "source": "table",
+    "source_id": "movies",
+    "category": "mean",
+    "question": "所有电影的平均票房是多少？",
+    "answerable": true,
+    "gold_answer": [
+      "20.75"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "table:movies:row:1",
+      "table:movies:row:10",
+      "table:movies:row:11",
+      "table:movies:row:12",
+      "table:movies:row:2",
+      "table:movies:row:3",
+      "table:movies:row:4",
+      "table:movies:row:5",
+      "table:movies:row:6",
+      "table:movies:row:7",
+      "table:movies:row:8",
+      "table:movies:row:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='票房')",
+      "mean(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.05,
+    "notes": ""
+  },
+  {
+    "id": "tab_mov_08",
+    "source": "table",
+    "source_id": "movies",
+    "category": "negation_count",
+    "question": "不是动作片的电影有多少部？",
+    "answerable": true,
+    "gold_answer": [
+      "10"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "table:movies:row:1",
+      "table:movies:row:10",
+      "table:movies:row:11",
+      "table:movies:row:12",
+      "table:movies:row:2",
+      "table:movies:row:3",
+      "table:movies:row:4",
+      "table:movies:row:5",
+      "table:movies:row:6",
+      "table:movies:row:7",
+      "table:movies:row:8",
+      "table:movies:row:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='类型', tail_entity='动作')",
+      "set_negation(set='output_of_query1')",
+      "count(set='output_of_query2')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tab_mov_09",
+    "source": "table",
+    "source_id": "movies",
+    "category": "unanswerable",
+    "question": "《星海远征》的配乐是谁？",
+    "answerable": false,
+    "gold_answer": [
+      "无法回答"
+    ],
+    "gold_type": "unanswerable",
+    "gold_evidence": [],
+    "gold_queries": [],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_01",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "one_hop",
+    "question": "沈知远出生于哪个城市？",
+    "answerable": true,
+    "gold_answer": [
+      "云州"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "kg:t:0"
+    ],
+    "gold_queries": [
+      "get_information(relation='出生于', head_entity='沈知远')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_02",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "one_hop",
+    "question": "林若溪获得过什么奖？",
+    "answerable": true,
+    "gold_answer": [
+      "星火奖"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "kg:t:10"
+    ],
+    "gold_queries": [
+      "get_information(relation='获颁', head_entity='林若溪')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_03",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "one_hop",
+    "question": "顾北辰在哪所大学就读？",
+    "answerable": true,
+    "gold_answer": [
+      "北辰大学"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "kg:t:19"
+    ],
+    "gold_queries": [
+      "get_information(relation='就读于', head_entity='顾北辰')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_04",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "one_hop",
+    "question": "苏蔓的研究领域是什么？",
+    "answerable": true,
+    "gold_answer": [
+      "生物工程"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "kg:t:26"
+    ],
+    "gold_queries": [
+      "get_information(relation='研究领域', head_entity='苏蔓')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_05",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "one_hop",
+    "question": "陈一鸣任职于哪家公司？",
+    "answerable": true,
+    "gold_answer": [
+      "星河科技"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "kg:t:30"
+    ],
+    "gold_queries": [
+      "get_information(relation='任职于', head_entity='陈一鸣')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_06",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "one_hop_reverse",
+    "question": "谁出生于临海？",
+    "answerable": true,
+    "gold_answer": [
+      "林若溪",
+      "苏蔓"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "kg:t:23",
+      "kg:t:6"
+    ],
+    "gold_queries": [
+      "get_information(relation='出生于', tail_entity='临海')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_07",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "one_hop_reverse",
+    "question": "谁获得了青藤奖？",
+    "answerable": true,
+    "gold_answer": [
+      "周予安",
+      "江阔",
+      "许清和"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "kg:t:16",
+      "kg:t:38",
+      "kg:t:49"
+    ],
+    "gold_queries": [
+      "get_information(relation='获颁', tail_entity='青藤奖')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_08",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "one_hop_reverse",
+    "question": "谁的研究领域是量子计算？",
+    "answerable": true,
+    "gold_answer": [
+      "白露",
+      "陈一鸣"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "kg:t:31",
+      "kg:t:54"
+    ],
+    "gold_queries": [
+      "get_information(relation='研究领域', tail_entity='量子计算')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_09",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "intersection",
+    "question": "获得华光奖的人中，谁出生于云州？",
+    "answerable": true,
+    "gold_answer": [
+      "沈知远",
+      "顾北辰"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "kg:t:0",
+      "kg:t:18",
+      "kg:t:22",
+      "kg:t:27",
+      "kg:t:4",
+      "kg:t:45",
+      "kg:t:55"
+    ],
+    "gold_queries": [
+      "get_information(relation='获颁', tail_entity='华光奖', key='出生于', value='云州')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_10",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "intersection",
+    "question": "在星河科技任职的人中，谁的研究领域是人工智能？",
+    "answerable": true,
+    "gold_answer": [
+      "江阔",
+      "沈知远"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "kg:t:2",
+      "kg:t:21",
+      "kg:t:3",
+      "kg:t:30",
+      "kg:t:47",
+      "kg:t:48"
+    ],
+    "gold_queries": [
+      "get_information(relation='任职于', tail_entity='星河科技', key='研究领域', value='人工智能')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_11",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "two_hop",
+    "question": "陈一鸣的导师就读于哪所大学？",
+    "answerable": true,
+    "gold_answer": [
+      "北辰大学"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "kg:t:1",
+      "kg:t:33"
+    ],
+    "gold_queries": [
+      "get_information(relation='导师', head_entity='陈一鸣')",
+      "get_information(relation='就读于', head_entity='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_12",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "two_hop",
+    "question": "林若溪的导师在哪里任职？",
+    "answerable": true,
+    "gold_answer": [
+      "青川生物"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "kg:t:11",
+      "kg:t:25"
+    ],
+    "gold_queries": [
+      "get_information(relation='导师', head_entity='林若溪')",
+      "get_information(relation='任职于', head_entity='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_13",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "two_hop",
+    "question": "唐雪的导师就读于哪所大学？",
+    "answerable": true,
+    "gold_answer": [
+      "北辰大学"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "kg:t:13",
+      "kg:t:44"
+    ],
+    "gold_queries": [
+      "get_information(relation='导师', head_entity='唐雪')",
+      "get_information(relation='就读于', head_entity='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_14",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "two_hop",
+    "question": "沈知远的导师出生于哪个城市？",
+    "answerable": true,
+    "gold_answer": [
+      "云州"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "kg:t:18",
+      "kg:t:5"
+    ],
+    "gold_queries": [
+      "get_information(relation='导师', head_entity='沈知远')",
+      "get_information(relation='出生于', head_entity='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_15",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "two_hop",
+    "question": "沈知远任职的公司总部位于哪里？",
+    "answerable": true,
+    "gold_answer": [
+      "云州"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "kg:t:2",
+      "kg:t:56"
+    ],
+    "gold_queries": [
+      "get_information(relation='任职于', head_entity='沈知远')",
+      "get_information(relation='总部位于', head_entity='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_16",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "two_hop",
+    "question": "林若溪任职的公司总部位于哪里？",
+    "answerable": true,
+    "gold_answer": [
+      "临海"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "kg:t:57",
+      "kg:t:8"
+    ],
+    "gold_queries": [
+      "get_information(relation='任职于', head_entity='林若溪')",
+      "get_information(relation='总部位于', head_entity='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_17",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "count",
+    "question": "任职于北辰大学的人有多少位？",
+    "answerable": true,
+    "gold_answer": [
+      "2"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "kg:t:20",
+      "kg:t:36"
+    ],
+    "gold_queries": [
+      "get_information(relation='任职于', tail_entity='北辰大学')",
+      "count(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_18",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "count",
+    "question": "获得星火奖的人有多少位？",
+    "answerable": true,
+    "gold_answer": [
+      "3"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "kg:t:10",
+      "kg:t:32",
+      "kg:t:43"
+    ],
+    "gold_queries": [
+      "get_information(relation='获颁', tail_entity='星火奖')",
+      "count(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_19",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "unanswerable",
+    "question": "沈知远的妻子是谁？",
+    "answerable": false,
+    "gold_answer": [
+      "无法回答"
+    ],
+    "gold_type": "unanswerable",
+    "gold_evidence": [],
+    "gold_queries": [],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_20",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "unanswerable",
+    "question": "谁出生于松原并获得过华光奖？",
+    "answerable": false,
+    "gold_answer": [
+      "无法回答"
+    ],
+    "gold_type": "unanswerable",
+    "gold_evidence": [],
+    "gold_queries": [],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "kg_21",
+    "source": "kg",
+    "source_id": "kg",
+    "category": "unanswerable",
+    "question": "顾北辰的导师是谁？",
+    "answerable": false,
+    "gold_answer": [
+      "无法回答"
+    ],
+    "gold_type": "unanswerable",
+    "gold_evidence": [],
+    "gold_queries": [],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tkg_01",
+    "source": "tkg",
+    "source_id": "tkg",
+    "category": "time_point",
+    "question": "2017 年谁担任首席执行官？",
+    "answerable": true,
+    "gold_answer": [
+      "沈知远"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "tkg:0"
+    ],
+    "gold_queries": [
+      "get_information(relation='担任', tail_entity='首席执行官', key='time', value='2017')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tkg_02",
+    "source": "tkg",
+    "source_id": "tkg",
+    "category": "time_point",
+    "question": "2022 年谁担任技术总监？",
+    "answerable": true,
+    "gold_answer": [
+      "林若溪",
+      "陈一鸣"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "tkg:1",
+      "tkg:5"
+    ],
+    "gold_queries": [
+      "get_information(relation='担任', tail_entity='技术总监', key='time', value='2022')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tkg_03",
+    "source": "tkg",
+    "source_id": "tkg",
+    "category": "time_point",
+    "question": "2016 年谁担任财务总监？",
+    "answerable": true,
+    "gold_answer": [
+      "周予安"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "tkg:2"
+    ],
+    "gold_queries": [
+      "get_information(relation='担任', tail_entity='财务总监', key='time', value='2016')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tkg_04",
+    "source": "tkg",
+    "source_id": "tkg",
+    "category": "time_point",
+    "question": "2019 年谁担任首席科学家？",
+    "answerable": true,
+    "gold_answer": [
+      "白露",
+      "顾北辰"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "tkg:3",
+      "tkg:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='担任', tail_entity='首席科学家', key='time', value='2019')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tkg_05",
+    "source": "tkg",
+    "source_id": "tkg",
+    "category": "start_end",
+    "question": "林若溪从哪一年开始担任技术总监？",
+    "answerable": true,
+    "gold_answer": [
+      "2018"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "tkg:1"
+    ],
+    "gold_queries": [
+      "get_information(relation='担任', head_entity='林若溪', tail_entity='技术总监', key='start_time')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tkg_06",
+    "source": "tkg",
+    "source_id": "tkg",
+    "category": "start_end",
+    "question": "顾北辰担任首席科学家到哪一年结束？",
+    "answerable": true,
+    "gold_answer": [
+      "2023"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "tkg:3"
+    ],
+    "gold_queries": [
+      "get_information(relation='担任', head_entity='顾北辰', tail_entity='首席科学家', key='end_time')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tkg_07",
+    "source": "tkg",
+    "source_id": "tkg",
+    "category": "start_end",
+    "question": "许清和从哪一年开始担任首席执行官？",
+    "answerable": true,
+    "gold_answer": [
+      "2021"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "tkg:6"
+    ],
+    "gold_queries": [
+      "get_information(relation='担任', head_entity='许清和', tail_entity='首席执行官', key='start_time')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tkg_08",
+    "source": "tkg",
+    "source_id": "tkg",
+    "category": "start_end",
+    "question": "唐雪担任财务总监到哪一年结束？",
+    "answerable": true,
+    "gold_answer": [
+      "2023"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "tkg:7"
+    ],
+    "gold_queries": [
+      "get_information(relation='担任', head_entity='唐雪', tail_entity='财务总监', key='end_time')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tkg_09",
+    "source": "tkg",
+    "source_id": "tkg",
+    "category": "min_time",
+    "question": "所有担任过技术总监的人中，最早的开始年份是哪一年？",
+    "answerable": true,
+    "gold_answer": [
+      "2015"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "tkg:1",
+      "tkg:5",
+      "tkg:8"
+    ],
+    "gold_queries": [
+      "get_information(relation='担任', tail_entity='技术总监', key='start_time')",
+      "min(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tkg_10",
+    "source": "tkg",
+    "source_id": "tkg",
+    "category": "max_time",
+    "question": "所有担任过首席执行官的人中，最晚的结束年份是哪一年？",
+    "answerable": true,
+    "gold_answer": [
+      "2026"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "tkg:0",
+      "tkg:11",
+      "tkg:13",
+      "tkg:6"
+    ],
+    "gold_queries": [
+      "get_information(relation='担任', tail_entity='首席执行官', key='end_time')",
+      "max(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tkg_11",
+    "source": "tkg",
+    "source_id": "tkg",
+    "category": "count_time",
+    "question": "2020 年有多少人担任首席执行官？",
+    "answerable": true,
+    "gold_answer": [
+      "2"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "tkg:0",
+      "tkg:13"
+    ],
+    "gold_queries": [
+      "get_information(relation='担任', tail_entity='首席执行官', key='time', value='2020')",
+      "count(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tkg_12",
+    "source": "tkg",
+    "source_id": "tkg",
+    "category": "count_time",
+    "question": "2022 年有多少人担任首席科学家？",
+    "answerable": true,
+    "gold_answer": [
+      "4"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "tkg:10",
+      "tkg:3",
+      "tkg:4",
+      "tkg:9"
+    ],
+    "gold_queries": [
+      "get_information(relation='担任', tail_entity='首席科学家', key='time', value='2022')",
+      "count(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tkg_15",
+    "source": "tkg",
+    "source_id": "tkg",
+    "category": "count_time",
+    "question": "2018 年有多少人担任技术总监？",
+    "answerable": true,
+    "gold_answer": [
+      "2"
+    ],
+    "gold_type": "number",
+    "gold_evidence": [
+      "tkg:1",
+      "tkg:8"
+    ],
+    "gold_queries": [
+      "get_information(relation='担任', tail_entity='技术总监', key='time', value='2018')",
+      "count(set='output_of_query1')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tkg_13",
+    "source": "tkg",
+    "source_id": "tkg",
+    "category": "position_at_time",
+    "question": "2021 年林若溪担任什么职位？",
+    "answerable": true,
+    "gold_answer": [
+      "技术总监"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "tkg:1",
+      "tkg:11"
+    ],
+    "gold_queries": [
+      "get_information(relation='担任', head_entity='林若溪', key='time', value='2021')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tkg_14",
+    "source": "tkg",
+    "source_id": "tkg",
+    "category": "position_at_time",
+    "question": "2017 年沈知远担任什么职位？",
+    "answerable": true,
+    "gold_answer": [
+      "首席执行官"
+    ],
+    "gold_type": "set",
+    "gold_evidence": [
+      "tkg:0",
+      "tkg:10"
+    ],
+    "gold_queries": [
+      "get_information(relation='担任', head_entity='沈知远', key='time', value='2017')"
+    ],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tkg_16",
+    "source": "tkg",
+    "source_id": "tkg",
+    "category": "unanswerable",
+    "question": "2026 年谁担任财务总监？",
+    "answerable": false,
+    "gold_answer": [
+      "无法回答"
+    ],
+    "gold_type": "unanswerable",
+    "gold_evidence": [],
+    "gold_queries": [],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  },
+  {
+    "id": "tkg_17",
+    "source": "tkg",
+    "source_id": "tkg",
+    "category": "unanswerable",
+    "question": "2013 年谁担任首席执行官？",
+    "answerable": false,
+    "gold_answer": [
+      "无法回答"
+    ],
+    "gold_type": "unanswerable",
+    "gold_evidence": [],
+    "gold_queries": [],
+    "target_type": null,
+    "numeric_tol": 0.0,
+    "notes": ""
+  }
+]

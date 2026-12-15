@@ -1,0 +1,31 @@
+{
+  "n_questions": 65,
+  "by_source": {
+    "table": 27,
+    "kg": 21,
+    "tkg": 17
+  },
+  "by_category": {
+    "lookup_by_category": 3,
+    "lookup_by_number": 3,
+    "multi_condition": 3,
+    "count": 5,
+    "max": 3,
+    "min": 3,
+    "mean": 3,
+    "negation_count": 3,
+    "unanswerable": 8,
+    "one_hop": 5,
+    "one_hop_reverse": 3,
+    "intersection": 2,
+    "two_hop": 6,
+    "time_point": 4,
+    "start_end": 4,
+    "min_time": 1,
+    "max_time": 1,
+    "count_time": 3,
+    "position_at_time": 2
+  },
+  "unanswerable": 8,
+  "n_evidence_units": 113
+}

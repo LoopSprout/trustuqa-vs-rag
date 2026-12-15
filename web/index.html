@@ -1,0 +1,855 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustUQA vs RAG · 云端 API 试验台</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --card: #ffffff;
+    --ink: #1c2434;
+    --muted: #6b768c;
+    --line: #e3e8f0;
+    --brand: #2f5bea;
+    --brand-dark: #2448bd;
+    --teal: #0f8f83;
+    --red: #c53a4b;
+    --red-bg: #fdecef;
+    --green: #157f4b;
+    --green-bg: #e7f6ee;
+    --amber: #9a6200;
+    --amber-bg: #fff4dc;
+    --grey-bg: #eef1f6;
+    --shadow: 0 6px 24px rgba(25, 42, 80, .06);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  }
+  header {
+    background: linear-gradient(120deg, #1d2b64 0%, #2f5bea 60%, #3d8bd9 100%);
+    color: #fff;
+    padding: 26px 20px 22px;
+  }
+  .header-inner { max-width: 1120px; margin: 0 auto; }
+  header h1 { margin: 0 0 6px; font-size: 22px; letter-spacing: .3px; }
+  header p { margin: 0; opacity: .88; font-size: 13px; }
+  .pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; background: rgba(255,255,255,.16); margin-left: 8px; vertical-align: middle; }
+  main { max-width: 1120px; margin: 0 auto; padding: 18px 16px 40px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .card h2 { margin: 0 0 12px; font-size: 16px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+  @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+  label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 600; }
+  input[type=text], input[type=password], input[type=number], select, textarea {
+    width: 100%;
+    border: 1px solid #cfd7e6;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font: inherit;
+    color: var(--ink);
+    background: #fff;
+    font-size: 13px;
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid rgba(47,91,234,.25); border-color: var(--brand); }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+  .row label.inline { font-size: 13px; color: var(--ink); display: inline-flex; align-items: center; gap: 5px; }
+  .row label.inline input[type=number] { width: 70px; }
+  button {
+    border: 0; border-radius: 8px; padding: 9px 16px; font: inherit; font-weight: 600; cursor: pointer;
+    transition: filter .15s, opacity .15s;
+  }
+  button:hover { filter: brightness(.96); }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  .btn.primary { background: var(--brand); color: #fff; }
+  .btn.secondary { background: #e9eefc; color: var(--brand-dark); }
+  .btn.ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); padding: 6px 12px; font-weight: 500; }
+  .muted { color: var(--muted); font-size: 12.5px; }
+  .hint { margin: 10px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+  .privacy { margin-top: 10px; padding: 8px 10px; background: var(--amber-bg); color: var(--amber); border-radius: 8px; font-size: 12px; }
+  .methods { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 14px; }
+  @media (max-width: 860px) { .methods { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .methods { grid-template-columns: 1fr; } }
+  .method-item { display: flex; gap: 8px; align-items: flex-start; padding: 8px 10px; border: 1px solid var(--line); border-radius: 9px; background: #fbfcff; }
+  .method-item input { margin-top: 3px; }
+  .method-item b { font-size: 13px; display: block; }
+  .method-item span { font-size: 11.5px; color: var(--muted); line-height: 1.4; display: block; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 10px; font-size: 13px; }
+  .tabs label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
+  #q-select { margin-bottom: 6px; }
+  #custom-pane select { width: auto; }
+  #custom-pane textarea { margin-top: 8px; }
+  .status-line { color: var(--muted); font-size: 12.5px; }
+  .error-box { background: var(--red-bg); color: var(--red); padding: 10px 12px; border-radius: 9px; margin-top: 12px; font-size: 13px; }
+  .warn-box { background: var(--amber-bg); color: var(--amber); padding: 9px 12px; border-radius: 9px; margin: 10px 0; font-size: 12.5px; }
+  .gold-box { background: #f7f9fe; border: 1px dashed #c9d5f2; border-radius: 10px; padding: 10px 12px; margin: 12px 0; font-size: 13px; }
+  .gold-box b { color: var(--brand-dark); }
+  .results-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+  @media (max-width: 860px) { .results-grid { grid-template-columns: 1fr; } }
+  .result-card { border: 1px solid var(--line); border-radius: 11px; padding: 12px 14px; background: #fff; min-width: 0; }
+  .result-card.trustuqa { border-color: #f0b6bf; background: #fffafb; }
+  .result-card.oracle { border-color: #f1d3a8; background: #fffdf8; }
+  .res-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .res-head h3 { margin: 0; font-size: 14px; }
+  .badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+  .badge.ok { background: var(--green-bg); color: var(--green); }
+  .badge.bad { background: var(--red-bg); color: var(--red); }
+  .badge.na { background: var(--grey-bg); color: var(--muted); }
+  .answer { font-size: 17px; font-weight: 700; margin: 8px 0 6px; word-break: break-word; }
+  .answer.empty { color: var(--muted); font-weight: 500; font-size: 14px; }
+  .meta { color: var(--muted); font-size: 12px; }
+  .kv { margin-top: 8px; font-size: 12.5px; }
+  .kv code, .evidence code { background: #f1f4fa; border-radius: 4px; padding: 1px 5px; font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; }
+  .query-list { margin: 4px 0 0; padding-left: 18px; font-family: ui-monospace, Consolas, monospace; font-size: 11.5px; word-break: break-all; }
+  details { margin-top: 8px; }
+  details summary { cursor: pointer; color: var(--brand-dark); font-size: 12.5px; font-weight: 600; }
+  .evidence { font-size: 12px; padding: 6px 8px; border-left: 3px solid #d8e1f4; background: #f8faff; margin-top: 5px; border-radius: 0 6px 6px 0; word-break: break-word; }
+  table { border-collapse: collapse; width: 100%; font-size: 12.5px; margin-top: 10px; }
+  th, td { border-bottom: 1px solid var(--line); padding: 7px 8px; text-align: left; vertical-align: top; }
+  th { background: #f6f8fd; color: #41506b; font-weight: 700; white-space: nowrap; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  tr.best td { background: #f2fbf6; }
+  tr.trustuqa td { background: #fff7f8; }
+  .table-wrap { overflow-x: auto; }
+  .cell-ok { color: var(--green); font-weight: 700; margin-right: 3px; }
+  .cell-bad { color: var(--red); font-weight: 700; margin-right: 3px; }
+  .cell-err { color: var(--red); font-size: 11.5px; }
+  .pred-text { word-break: break-word; }
+  footer { text-align: center; color: #9aa4b6; font-size: 12px; padding: 8px 0 26px; }
+  .spinner { display: inline-block; width: 12px; height: 12px; border: 2px solid #c5d0ee; border-top-color: var(--brand); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -1px; margin-right: 5px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+<header>
+  <div class="header-inner">
+    <h1>TrustUQA vs 主流检索问答 · 云端 API 试验台 <span class="pill">本地服务 127.0.0.1</span></h1>
+    <p>填任意 OpenAI 兼容的 Base URL + API Key + 模型，逐题对比「条件图 + 确定性执行」与「BM25 / 向量 / 混合 / 迭代检索 + LLM 作答」</p>
+  </div>
+</header>
+
+<main>
+  <!-- ① 配置 -->
+  <section class="card">
+    <h2>① 云端 API 配置</h2>
+    <div class="grid-2">
+      <label class="field">Base URL（OpenAI 兼容，通常以 /v1 结尾）
+        <input id="base_url" type="text" list="base-presets" placeholder="https://api.openai.com/v1" autocomplete="off">
+        <datalist id="base-presets">
+          <option value="https://opencode.ai/inference/go/openai/v1">OpenCode Go</option>
+          <option value="https://api.openai.com/v1">OpenAI</option>
+          <option value="https://api.deepseek.com/v1">DeepSeek</option>
+          <option value="https://dashscope.aliyuncs.com/compatible-mode/v1">阿里百炼（通义千问）</option>
+          <option value="https://api.siliconflow.cn/v1">硅基流动 SiliconFlow</option>
+          <option value="https://open.bigmodel.cn/api/paas/v4">智谱 BigModel</option>
+          <option value="https://api.moonshot.cn/v1">Moonshot Kimi</option>
+          <option value="http://127.0.0.1:11434/v1">本地 Ollama（OpenAI 兼容）</option>
+        </datalist>
+      </label>
+      <label class="field">API Key（只随请求转发，不写入项目文件）
+        <input id="api_key" type="password" placeholder="sk-..." autocomplete="off">
+      </label>
+      <label class="field">对话模型（必需）
+        <input id="model" type="text" list="model-presets" placeholder="gpt-4o-mini / deepseek-chat / qwen-plus" autocomplete="off">
+        <datalist id="model-presets">
+          <option value="gpt-4o-mini"></option>
+          <option value="gpt-4o"></option>
+          <option value="deepseek-chat"></option>
+          <option value="qwen-plus"></option>
+          <option value="glm-4-flash"></option>
+          <option value="deepseek-v4.1-flash"></option>
+          <option value="kimi-k3"></option>
+          <option value="glm-5.4"></option>
+          <option value="qwen3.8-max"></option>
+          <option value="minimax-m3"></option>
+          <option value="qwen2.5:3b-instruct"></option>
+        </datalist>
+      </label>
+      <label class="field">向量模型（可选；用 Dense / Hybrid / Iterative 检索时需填）
+        <input id="embed_model" type="text" list="embed-presets" placeholder="qwen3-embedding-8b（OpenCode Go 国内推荐；DeepSeek 无此接口，可留空）" autocomplete="off">
+        <datalist id="embed-presets">
+          <option value="qwen3-embedding-8b"></option>
+          <option value="text-embedding-3-small"></option>
+          <option value="text-embedding-3-large"></option>
+          <option value="text-embedding-v3"></option>
+          <option value="gemini-embedding-2"></option>
+          <option value="BAAI/bge-m3"></option>
+          <option value="bge-m3"></option>
+        </datalist>
+      </label>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <label class="inline"><input type="checkbox" id="embed_local"> <b>Embedding 用本地 Ollama</b>（http://127.0.0.1:11434/v1 · key=ollama · 模型 bge-m3；勾选后忽略上面的“向量模型”输入）</label>
+    </div>
+    <div class="grid-2" id="embed-extra" style="margin-top:8px">
+      <label class="field">Embedding Base URL（可选，留空 = 与聊天 API 相同）
+        <input id="embed_base_url" type="text" placeholder="http://127.0.0.1:11434/v1" autocomplete="off">
+      </label>
+      <label class="field">Embedding API Key（可选，留空 = 与聊天 API Key 相同）
+        <input id="embed_api_key" type="password" placeholder="本地 Ollama 填 ollama" autocomplete="off">
+      </label>
+    </div>
+    <div class="row">
+      <label class="inline">Temperature <input id="temperature" type="number" min="0" max="2" step="0.1" value="0"></label>
+      <label class="inline"><input id="remember" type="checkbox" checked> 在本标签页记住配置（sessionStorage）</label>
+      <button id="btn-test" class="btn secondary">测试连接</button>
+      <button id="btn-clear" class="btn ghost">清空配置</button>
+      <span id="test-result" class="muted"></span>
+    </div>
+    <p class="hint" id="provider-hint">
+      <b>OpenCode Go</b>：Base URL <code>https://opencode.ai/inference/go/openai/v1</code> + 你的 Go Personal API Key + 模型如 <code>deepseek-v4.1-flash</code> / <code>kimi-k3</code>；页面会自动附带稳定的 <code>x-opencode-session</code> 请求头，并为推理模型预留思考 tokens。向量模型推荐 <code>qwen3-embedding-8b</code>（<code>text-embedding-3-small</code> 在国内可能返回 403“not available in your country”）；没有可用向量模型时留空，仍可用 TrustUQA-LLM / BM25-RAG / LLM-Direct。<br>
+      示例：OpenAI 用 <code>https://api.openai.com/v1</code> + <code>gpt-4o-mini</code> + <code>text-embedding-3-small</code>；
+      DeepSeek 用 <code>https://api.deepseek.com/v1</code> + <code>deepseek-chat</code>（向量模型留空，仍可用 TrustUQA-LLM / BM25-RAG / LLM-Direct）；
+      本地 Ollama 在<a href="https://ollama.com" target="_blank" rel="noreferrer">已启动</a>时可用 <code>http://127.0.0.1:11434/v1</code>、模型 <code>qwen2.5:3b-instruct</code>、向量 <code>bge-m3</code>，API Key 随便填（如 <code>ollama</code>）即可离线测试本页面。
+    </p>
+    <div class="privacy">隐私提示：API Key 仅保存在当前浏览器标签页的 sessionStorage（关闭标签页即清空），发送给本机后端后转发至你填写的 Base URL；后端不落盘 key、不打印请求体。公共电脑上请取消勾选“记住配置”。</div>
+  </section>
+
+  <!-- ② 方法 -->
+  <section class="card">
+    <h2>② 选择对比方法（单题与批量共用）</h2>
+    <div id="method-group" class="methods"></div>
+    <p class="hint">默认已勾选 TrustUQA-LLM、BM25-RAG、Hybrid-RAG。带 <b>*</b> 的方法需要“向量模型”；没有填向量模型时它们会显示错误，其余方法不受影响。TrustUQA-OracleQuery 只在基准题上可用（用 gold 查询走真实执行器，代表完美查询上界）。</p>
+  </section>
+
+  <!-- ③ 单题 -->
+  <section class="card">
+    <h2>③ 单题试验</h2>
+    <div class="tabs">
+      <label><input type="radio" name="qmode" value="benchmark" checked> 基准题（65 题，自动判定对错）</label>
+      <label><input type="radio" name="qmode" value="custom"> 自定义问题（不判对错，只看各方法输出）</label>
+    </div>
+    <div id="benchmark-pane">
+      <select id="q-select"></select>
+      <div id="q-meta" class="muted"></div>
+    </div>
+    <div id="custom-pane" style="display:none">
+      <div class="row" style="margin-top:0">
+        <label class="inline">数据源
+          <select id="custom-source">
+            <option value="table">表格</option>
+            <option value="kg">知识图谱</option>
+            <option value="tkg">时序知识图谱</option>
+          </select>
+        </label>
+        <label class="inline" id="custom-table-wrap">表格
+          <select id="custom-table">
+            <option value="books">books（书籍表：书名/作者/出版年/页数/评分/体裁）</option>
+            <option value="employees">employees（员工表：姓名/部门/职级/薪资/入职年/城市）</option>
+            <option value="movies">movies（电影表：电影/导演/年份/票房/类型/时长）</option>
+          </select>
+        </label>
+      </div>
+      <textarea id="custom-question" rows="2" placeholder="例如：体裁是推理的书有哪些？（表格题会自动带上所选表的列名和一条示例记录）"></textarea>
+    </div>
+    <div class="row">
+      <label class="inline">RAG top-k <input id="k" type="number" min="1" max="10" value="5"></label>
+      <button id="btn-run" class="btn primary">运行对比</button>
+      <span id="run-status" class="status-line"></span>
+    </div>
+    <div id="single-result"></div>
+  </section>
+
+  <!-- ④ 批量 -->
+  <section class="card">
+    <h2>④ 小批量评测（量化对比）</h2>
+    <div class="row" style="margin-top:0">
+      <label class="inline">数据源
+        <select id="eval-source">
+          <option value="all">全部（表格 / KG / 时序 KG 分层轮转）</option>
+          <option value="table">只要表格题</option>
+          <option value="kg">只要知识图谱题</option>
+          <option value="tkg">只要时序知识图谱题</option>
+        </select>
+      </label>
+      <label class="inline">题量（1–25） <input id="eval-limit" type="number" min="1" max="25" value="10"></label>
+      <button id="btn-eval" class="btn primary">运行小批量评测</button>
+      <span id="eval-status" class="status-line"></span>
+    </div>
+    <div class="row">
+      <button id="btn-full" class="btn secondary">跑完整评测（全部 65 题 × 已选方法，后台运行）</button>
+      <span id="full-status" class="status-line"></span>
+    </div>
+    <p class="hint">小批量用“② 选择对比方法”里勾选的方法，按数据源与题型轮转抽样。完整评测会在后台顺序跑完 65 题 × 已选方法（3 线程并发，结果写到 <code>results_cloud/raw/</code>，约 8–15 分钟，取决于云端 API）；运行期间可以关闭页面或刷新的页面查看进度。建议先跑 5 题确认配置无误再开完整评测。</p>
+    <div id="eval-result"></div>
+  </section>
+</main>
+<footer>TrustUQA vs RAG 受控对照实验 · 本地演示 · 结果仅用于试验参考</footer>
+
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const STORE_KEY = "trustuqa_web_demo_config_v1";
+
+  const METHOD_DEFS = [
+    { id: "TrustUQA-LLM", label: "TrustUQA-LLM", desc: "LLM 写简化查询 → 原版条件图执行器（两层查询）", on: true, cls: "trustuqa" },
+    { id: "TrustUQA-OracleQuery", label: "TrustUQA-OracleQuery", desc: "gold 查询 → 原版执行器（基准题完美查询上界）", on: false, cls: "oracle" },
+    { id: "BM25-RAG", label: "BM25-RAG", desc: "BM25 top-k 证据 → LLM 阅读作答", on: true },
+    { id: "Dense-RAG", label: "Dense-RAG *", desc: "云端 embedding 余弦 top-k → LLM 阅读作答", on: false },
+    { id: "Hybrid-RAG", label: "Hybrid-RAG *", desc: "BM25 + Dense 的 RRF 融合 top-k → LLM 阅读作答", on: true },
+    { id: "Iterative-RAG", label: "Iterative-RAG *", desc: "第 1 轮检索 → LLM 提补充检索词 → 第 2 轮检索 → 作答", on: false },
+    { id: "Hybrid-RAG-k12", label: "Hybrid-RAG-k12 *", desc: "调大 k：Hybrid 检索 top-12 → LLM 作答", on: false },
+    { id: "Rerank-RAG", label: "Rerank-RAG *", desc: "重排：Hybrid top-20 候选 → LLM 列表重排 → 最多 8 条证据作答", on: false },
+    { id: "Decomp-RAG", label: "Decomp-RAG *", desc: "查询分解：LLM 拆 ≤3 个子查询 → 分别检索并合并 → 作答", on: false },
+    { id: "TableStruct-RAG", label: "TableStruct-RAG *", desc: "结构化/整表：路由到表格题时给整张 Markdown 表；非表格回退 Hybrid top-5", on: false },
+    { id: "RAG-Pro", label: "RAG-Pro *", desc: "组合：表格整表 + 查询分解 + 大 k 候选池 + LLM 重排", on: false },
+    { id: "RAG-OracleContext", label: "RAG-OracleContext", desc: "直接给 gold evidence（完美检索上界，仅基准题）", on: false },
+    { id: "LLM-Direct", label: "LLM-Direct", desc: "不检索，直接作答（无检索下界）", on: false }
+  ];
+
+  let QUESTIONS = [];
+  let QMAP = {};
+  let activeRun = 0;
+
+  // Stable per-tab session id (sent as x-opencode-session for OpenCode Go).
+  let SESSION_ID = "";
+  try {
+    SESSION_ID = sessionStorage.getItem("trustuqa_web_session_id") || "";
+    if (!SESSION_ID) {
+      SESSION_ID = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() :
+        ("sess-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10));
+      sessionStorage.setItem("trustuqa_web_session_id", SESSION_ID);
+    }
+  } catch (e) {
+    SESSION_ID = "sess-" + Math.random().toString(36).slice(2, 12);
+  }
+
+  // ---------- helpers ----------
+  function el(tag, cls, text) {
+    const e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = String(text);
+    return e;
+  }
+  function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); return node; }
+  function currentMode() {
+    const r = document.querySelector('input[name="qmode"]:checked');
+    return r ? r.value : "benchmark";
+  }
+  function getConfig() {
+    const localEmbed = $("embed_local").checked;
+    let embed_model = $("embed_model").value.trim();
+    let embed_base_url = $("embed_base_url").value.trim();
+    let embed_api_key = $("embed_api_key").value.trim();
+    if (localEmbed) {
+      embed_model = "bge-m3";
+      embed_base_url = "http://127.0.0.1:11434/v1";
+      embed_api_key = "ollama";
+    }
+    return {
+      base_url: $("base_url").value.trim(),
+      api_key: $("api_key").value.trim(),
+      model: $("model").value.trim(),
+      embed_model: embed_model,
+      embed_base_url: embed_base_url,
+      embed_api_key: embed_api_key,
+      temperature: Number($("temperature").value || 0),
+      session_id: SESSION_ID
+    };
+  }
+  function syncEmbedFields() {
+    const localEmbed = $("embed_local").checked;
+    ["embed_model", "embed_base_url", "embed_api_key"].forEach(id => { $(id).disabled = localEmbed; });
+    $("embed-extra").style.opacity = localEmbed ? "0.55" : "1";
+  }
+  function selectedMethods() {
+    return Array.from(document.querySelectorAll('#method-group input[type=checkbox]:checked')).map(x => x.value);
+  }
+  function saveConfig() {
+    if (!$("remember").checked) { sessionStorage.removeItem(STORE_KEY); return; }
+    try {
+      const c = getConfig();
+      delete c.session_id;
+      c.embed_local = $("embed_local").checked;
+      sessionStorage.setItem(STORE_KEY, JSON.stringify(c));
+    } catch (e) {}
+  }
+  function loadConfig() {
+    try {
+      const raw = sessionStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      const c = JSON.parse(raw);
+      if (c.base_url) $("base_url").value = c.base_url;
+      if (c.api_key) $("api_key").value = c.api_key;
+      if (c.model) $("model").value = c.model;
+      if (c.embed_model) $("embed_model").value = c.embed_model;
+      if (c.embed_base_url) $("embed_base_url").value = c.embed_base_url;
+      if (c.embed_api_key) $("embed_api_key").value = c.embed_api_key;
+      if (c.embed_local !== undefined) $("embed_local").checked = !!c.embed_local;
+      if (c.temperature !== undefined) $("temperature").value = c.temperature;
+      syncEmbedFields();
+    } catch (e) {}
+  }
+  function fmtNum(x, digits) {
+    if (x === null || x === undefined || Number.isNaN(Number(x))) return "—";
+    return Number(x).toFixed(digits === undefined ? 2 : digits);
+  }
+  function startTimer(node, label) {
+    const t0 = Date.now();
+    clear(node);
+    const sp = el("span", "spinner");
+    const txt = el("span", "", label + "… 0s");
+    node.appendChild(sp); node.appendChild(txt);
+    const id = setInterval(() => { txt.textContent = label + "… " + Math.round((Date.now() - t0) / 100) / 10 + "s"; }, 200);
+    return () => clearInterval(id);
+  }
+
+  // ---------- init UI ----------
+  function initMethods() {
+    const box = $("method-group");
+    clear(box);
+    METHOD_DEFS.forEach(m => {
+      const lab = el("label", "method-item");
+      const cb = document.createElement("input");
+      cb.type = "checkbox"; cb.value = m.id; cb.checked = !!m.on;
+      const wrap = el("div");
+      wrap.appendChild(el("b", "", m.label));
+      wrap.appendChild(el("span", "", m.desc));
+      lab.appendChild(cb); lab.appendChild(wrap);
+      box.appendChild(lab);
+    });
+  }
+  function initQuestions() {
+    const sel = $("q-select");
+    clear(sel);
+    const groups = {};
+    QUESTIONS.forEach(q => { (groups[q.source] = groups[q.source] || []).push(q); });
+    ["table", "kg", "tkg"].forEach(src => {
+      if (!groups[src]) return;
+      const og = document.createElement("optgroup");
+      og.label = groups[src][0].source_label + "（" + groups[src].length + " 题）";
+      groups[src].forEach(q => {
+        const opt = document.createElement("option");
+        opt.value = q.id;
+        opt.textContent = q.id + " · [" + q.category + "] " + q.question;
+        og.appendChild(opt);
+      });
+      sel.appendChild(og);
+    });
+    updateQuestionMeta();
+  }
+  function updateQuestionMeta() {
+    const q = QMAP[$("q-select").value];
+    clear($("q-meta"));
+    if (!q) return;
+    let txt = "数据源：" + q.source_label + (q.source === "table" ? " · 表：" + q.source_id : "") + " · 题型：" + q.category + " · 可回答：" + (q.answerable ? "是" : "否（应回答“无法回答”）");
+    $("q-meta").textContent = txt;
+  }
+  function syncCustomPane() {
+    const mode = currentMode();
+    $("benchmark-pane").style.display = mode === "benchmark" ? "" : "none";
+    $("custom-pane").style.display = mode === "custom" ? "" : "none";
+  }
+  function syncCustomTable() {
+    $("custom-table-wrap").style.display = $("custom-source").value === "table" ? "" : "none";
+  }
+
+  // ---------- connection test ----------
+  async function testConnection() {
+    const btn = $("btn-test"), out = $("test-result");
+    clear(out);
+    btn.disabled = true;
+    out.appendChild(el("span", "spinner"));
+    out.appendChild(document.createTextNode("正在请求云端 API…"));
+    try {
+      const res = await fetch("/api/chat_test", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(getConfig())
+      });
+      const data = await res.json();
+      clear(out);
+      if (data.ok) {
+        let msg = "✓ 连接成功：" + JSON.stringify(data.reply) + " · " + data.latency + "s · " + data.prompt_tokens + "+" + data.completion_tokens + " tokens";
+        if (data.embed_model || ($("embed_model").value.trim() && data.embed_ok !== undefined)) {
+          if (data.embed_ok) msg += " · 向量接口正常（" + (data.embed_model || "embedding") + "，维度 " + data.embed_dim + "）";
+          else msg += " · ⚠ 向量接口失败：" + (data.embed_error || "");
+        }
+        const span = el("span", "", msg);
+        span.style.color = data.embed_ok === false ? "#9a6200" : "#157f4b";
+        out.appendChild(span);
+      } else {
+        const span = el("span", "", "✗ 失败：" + (data.error || "未知错误"));
+        span.style.color = "#c53a4b";
+        out.appendChild(span);
+      }
+    } catch (e) {
+      clear(out);
+      out.appendChild(el("span", "", "✗ 本机服务请求失败：" + e));
+      out.firstChild.style.color = "#c53a4b";
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  // ---------- render single results ----------
+  function badgeFor(r) {
+    if (r.error) return el("span", "badge bad", "出错");
+    if (r.correct === true) return el("span", "badge ok", "✓ 正确");
+    if (r.correct === false) return el("span", "badge bad", "✗ 错误");
+    return el("span", "badge na", "未判定");
+  }
+  function renderSingle(data) {
+    const box = clear($("single-result"));
+    if (!data.ok) {
+      box.appendChild(el("div", "error-box", "请求失败：" + (data.error || "未知错误")));
+      return;
+    }
+    const q = data.question;
+    const gold = el("div", "gold-box");
+    gold.appendChild(el("b", "", q.question));
+    const line1 = el("div", "kv");
+    line1.appendChild(document.createTextNode("题型：" + q.category + " · 数据源：" + q.source_label + (q.source === "table" ? " / " + q.source_id : "")));
+    gold.appendChild(line1);
+    if (q.answerable === null || q.answerable === undefined) {
+      gold.appendChild(el("div", "kv", "自定义问题：不判定对错，仅展示各方法的答案与依据。"));
+    } else {
+      const ansLine = el("div", "kv");
+      ansLine.appendChild(el("b", "", "标准答案："));
+      ansLine.appendChild(document.createTextNode((q.gold_answer || []).join("、")));
+      ansLine.appendChild(document.createTextNode(q.answerable ? "" : "（不可回答，应答“无法回答”）"));
+      gold.appendChild(ansLine);
+      if (q.gold_evidence_count) {
+        gold.appendChild(el("div", "muted", "gold evidence：" + q.gold_evidence_count + " 个证据单元"));
+      }
+      if (q.gold_queries && q.gold_queries.length) {
+        const d = document.createElement("details");
+        d.appendChild(el("summary", "", "查看 gold 查询（TrustUQA-LLM 的理想输出）"));
+        const ul = el("ul", "query-list");
+        q.gold_queries.forEach(x => ul.appendChild(el("li", "", x)));
+        d.appendChild(ul);
+        gold.appendChild(d);
+      }
+    }
+    box.appendChild(gold);
+
+    const grid = el("div", "results-grid");
+    data.results.forEach(r => {
+      const def = METHOD_DEFS.find(m => m.id === r.method) || { id: r.method, label: r.method, desc: "" };
+      const card = el("div", "result-card" + (def.cls ? " " + def.cls : ""));
+      const head = el("div", "res-head");
+      head.appendChild(el("h3", "", def.label));
+      head.appendChild(badgeFor(r));
+      card.appendChild(head);
+
+      if (r.error) {
+        card.appendChild(el("div", "error-box", r.error));
+        card.appendChild(el("div", "meta", "耗时 " + fmtNum(r.latency_sec) + "s"));
+        grid.appendChild(card);
+        return;
+      }
+      const ansText = (r.prediction || "").trim();
+      const ans = el("div", "answer" + (ansText ? "" : " empty"), ansText || "（无答案 / 无法回答）");
+      card.appendChild(ans);
+      const meta = el("div", "meta");
+      let m = [];
+      if (r.status) m.push("状态 " + r.status);
+      m.push("LLM 调用 " + (r.llm_calls || 0) + " 次");
+      m.push("tokens " + (r.tokens || 0));
+      m.push("耗时 " + fmtNum(r.latency_sec) + "s");
+      if (r.attempts) m.push("尝试 " + r.attempts + " 次");
+      meta.textContent = m.join(" · ");
+      card.appendChild(meta);
+
+      if (r.method === "TrustUQA-LLM" || r.method === "TrustUQA-OracleQuery") {
+        if (r.target_type) {
+          const kvt = el("div", "kv"); kvt.appendChild(el("b", "", "Target type："));
+          const code = document.createElement("code"); code.textContent = r.target_type; kvt.appendChild(code);
+          card.appendChild(kvt);
+        }
+        if (r.queries && r.queries.length) {
+          const kv = el("div", "kv"); kv.appendChild(el("b", "", "模型写出的简化查询："));
+          const ul = el("ul", "query-list");
+          r.queries.forEach(x => ul.appendChild(el("li", "", x)));
+          kv.appendChild(ul); card.appendChild(kv);
+        } else if (r.raw) {
+          const kv = el("div", "kv"); kv.appendChild(el("b", "", "模型原始回复："));
+          const pre = el("div", "evidence", r.raw); kv.appendChild(pre); card.appendChild(kv);
+        }
+      }
+      if (r.extra_queries && r.extra_queries.length) {
+        const kv = el("div", "kv"); kv.appendChild(el("b", "", "LLM 提出的补充检索词："));
+        kv.appendChild(document.createTextNode(r.extra_queries.join("；")));
+        card.appendChild(kv);
+      }
+      if (r.retrieved && r.retrieved.length) {
+        const d = document.createElement("details");
+        d.appendChild(el("summary", "", "检索到的证据（" + r.retrieved.length + " 条）"));
+        r.retrieved.forEach((evd, i) => {
+          const div = el("div", "evidence");
+          div.appendChild(el("b", "", "[" + (i + 1) + "] "));
+          const code = document.createElement("code"); code.textContent = evd.id;
+          div.appendChild(code);
+          div.appendChild(document.createTextNode(" " + evd.text));
+          d.appendChild(div);
+        });
+        card.appendChild(d);
+      } else if (r.method.endsWith("-RAG") && !r.error) {
+        card.appendChild(el("div", "muted", "（未检索到证据）"));
+      }
+      grid.appendChild(card);
+    });
+    box.appendChild(grid);
+  }
+
+  // ---------- run single ----------
+  async function runSingle() {
+    const methods = selectedMethods();
+    const box = clear($("single-result"));
+    if (!methods.length) { box.appendChild(el("div", "error-box", "请先在 ② 中至少勾选一种方法")); return; }
+    const mode = currentMode();
+    const payload = Object.assign({}, getConfig(), {
+      methods, k: Number($("k").value || 5)
+    });
+    if (mode === "benchmark") {
+      payload.question_id = $("q-select").value;
+    } else {
+      payload.custom_question = $("custom-question").value.trim();
+      payload.custom_source = $("custom-source").value;
+      payload.custom_source_id = $("custom-table").value;
+      if (!payload.custom_question) { box.appendChild(el("div", "error-box", "请填写自定义问题")); return; }
+    }
+    const btn = $("btn-run"); btn.disabled = true;
+    const stop = startTimer($("run-status"), "运行中（云端 API 逐方法调用，可能 5–60 秒）");
+    const runId = ++activeRun;
+    try {
+      const res = await fetch("/api/run", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (runId !== activeRun) return;
+      stop(); $("run-status").textContent = data.ok ? "完成" : "";
+      renderSingle(data);
+    } catch (e) {
+      if (runId !== activeRun) return;
+      stop(); $("run-status").textContent = "";
+      box.appendChild(el("div", "error-box", "本机服务请求失败：" + e));
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  // ---------- batch eval ----------
+  function renderEval(data) {
+    const box = clear($("eval-result"));
+    if (!data.ok) {
+      box.appendChild(el("div", "error-box", "评测失败：" + (data.error || "未知错误")));
+      return;
+    }
+    if (data.dense_error) {
+      box.appendChild(el("div", "warn-box", "向量相关方法不可用：" + data.dense_error));
+    }
+    box.appendChild(el("div", "status-line", "共 " + data.n_questions + " 题，总耗时 " + data.elapsed_sec + "s"));
+
+    // summary table
+    const wrap1 = el("div", "table-wrap");
+    const table = el("table");
+    const thead = document.createElement("thead");
+    thead.innerHTML = "<tr><th>方法</th><th class='num'>准确率</th><th class='num'>正确/总数</th><th class='num'>可回答</th><th class='num'>不可回答</th><th class='num'>平均调用</th><th class='num'>平均 tokens</th><th class='num'>错误</th></tr>";
+    table.appendChild(thead);
+    const tbody = document.createElement("tbody");
+    let best = -1, bestM = null;
+    data.summary.forEach(s => { if (s.errors < s.total && s.accuracy > best) { best = s.accuracy; bestM = s.method; } });
+    data.summary.forEach(s => {
+      const tr = document.createElement("tr");
+      if (s.method === "TrustUQA-LLM") tr.className = "trustuqa";
+      else if (s.method === bestM) tr.className = "best";
+      const cells = [
+        s.method,
+        (s.accuracy * 100).toFixed(1) + "%",
+        s.correct + " / " + s.total,
+        s.answerable_correct + " / " + s.answerable_total,
+        s.unanswerable_correct + " / " + s.unanswerable_total,
+        fmtNum(s.avg_llm_calls),
+        fmtNum(s.avg_tokens, 0),
+        String(s.errors || 0)
+      ];
+      cells.forEach((c, i) => tr.appendChild(el("td", i === 0 ? "" : "num", c)));
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody); wrap1.appendChild(table); box.appendChild(wrap1);
+    box.appendChild(el("p", "hint", "准确率 = 严格集合/数值/拒答判定下的正确题数 / 总题数；带错误的方法（如未配置向量模型）按答错计入。"));
+
+    // per-question table
+    const wrap2 = el("div", "table-wrap");
+    const t2 = el("table");
+    const methods = data.summary.map(s => s.method);
+    const h2 = document.createElement("thead");
+    const htr = document.createElement("tr");
+    ["题目", "标准答案"].forEach(x => htr.appendChild(el("th", "", x)));
+    methods.forEach(m => htr.appendChild(el("th", "", m)));
+    h2.appendChild(htr); t2.appendChild(h2);
+    const tb2 = document.createElement("tbody");
+    data.rows.forEach(row => {
+      const tr = document.createElement("tr");
+      const qcell = el("td");
+      qcell.appendChild(el("b", "", row.qid));
+      qcell.appendChild(document.createTextNode(" " + row.question));
+      const meta = el("div", "muted", row.source_label + " · " + row.category);
+      qcell.appendChild(meta);
+      tr.appendChild(qcell);
+      tr.appendChild(el("td", "pred-text", (row.gold_answer || []).join("、")));
+      methods.forEach(m => {
+        const r = row.results[m] || {};
+        const td = el("td", "pred-text");
+        if (r.error) {
+          td.appendChild(el("span", "cell-err", "出错：" + r.error));
+        } else {
+          const mark = r.correct === true ? "✓" : "✗";
+          td.appendChild(el("span", r.correct ? "cell-ok" : "cell-bad", mark));
+          td.appendChild(document.createTextNode(r.prediction || "（空）"));
+        }
+        tr.appendChild(td);
+      });
+      tb2.appendChild(tr);
+    });
+    t2.appendChild(tb2); wrap2.appendChild(t2); box.appendChild(wrap2);
+  }
+
+  async function runEval() {
+    const methods = selectedMethods();
+    const box = clear($("eval-result"));
+    if (!methods.length) { box.appendChild(el("div", "error-box", "请先在 ② 中至少勾选一种方法")); return; }
+    const payload = Object.assign({}, getConfig(), {
+      methods,
+      limit: Number($("eval-limit").value || 10),
+      source: $("eval-source").value,
+      k: Number($("k").value || 5)
+    });
+    const btn = $("btn-eval"); btn.disabled = true;
+    const stop = startTimer($("eval-status"), "批量评测运行中（云端 API 调用较多，请耐心等待）");
+    try {
+      const res = await fetch("/api/smoke_eval", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      stop(); $("eval-status").textContent = data.ok ? "完成" : "";
+      renderEval(data);
+    } catch (e) {
+      stop(); $("eval-status").textContent = "";
+      box.appendChild(el("div", "error-box", "本机服务请求失败：" + e));
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  // ---------- full 65-question job ----------
+  let fullPollTimer = null;
+  function fmtFullStatus(j) {
+    if (j.status === "running") {
+      return "运行中：" + j.completed + "/" + j.total + "，当前方法 " + (j.current || "…") + "，已耗时 " + Math.round(j.elapsed_sec || 0) + "s";
+    }
+    if (j.status === "done") {
+      let msg = "完整评测完成：" + j.n_questions + " 题 × " + j.methods.length + " 方法，耗时 " + Math.round(j.elapsed_sec || 0) + "s；结果在 " + j.results_dir + "\\raw";
+      if (j.errors && j.errors.length) msg += "（有 " + j.errors.length + " 条错误记录）";
+      return msg;
+    }
+    if (j.status === "failed") return "完整评测失败：" + (j.error || "未知错误");
+    return "";
+  }
+  async function pollFullJob() {
+    clearTimeout(fullPollTimer);
+    try {
+      const res = await fetch("/api/job_status");
+      const j = await res.json();
+      $("full-status").textContent = fmtFullStatus(j);
+      if (j.status === "running") {
+        $("btn-full").disabled = true;
+        fullPollTimer = setTimeout(pollFullJob, 2000);
+      } else {
+        $("btn-full").disabled = false;
+      }
+    } catch (e) {
+      $("full-status").textContent = "无法获取任务状态：" + e;
+    }
+  }
+  async function startFullEval() {
+    const methods = selectedMethods();
+    const box = clear($("eval-result"));
+    if (!methods.length) { box.appendChild(el("div", "error-box", "请先在 ② 中至少勾选一种方法")); return; }
+    if (!confirm("将运行全部 65 题 × " + methods.length + " 个方法（约 8–15 分钟，后台执行、调用云端 API 会产生 token 消耗）。确定开始？")) return;
+    const payload = Object.assign({}, getConfig(), { methods, k: Number($("k").value || 5) });
+    const btn = $("btn-full"); btn.disabled = true;
+    $("full-status").textContent = "正在提交任务…";
+    try {
+      const res = await fetch("/api/full_eval", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (!data.ok) {
+        $("full-status").textContent = "启动失败：" + (data.error || "未知错误");
+        btn.disabled = false;
+        return;
+      }
+      $("full-status").textContent = "任务已启动（job " + data.job_id + "）：0/" + data.total + "，当前方法 " + (data.methods[0] || "") + "…";
+      pollFullJob();
+    } catch (e) {
+      $("full-status").textContent = "本机服务请求失败：" + e;
+      btn.disabled = false;
+    }
+  }
+
+  // ---------- bind events ----------
+  async function loadQuestions() {
+    try {
+      const res = await fetch("/api/questions");
+      const data = await res.json();
+      if (data.ok) {
+        QUESTIONS = data.questions || [];
+        QMAP = {};
+        QUESTIONS.forEach(q => { QMAP[q.id] = q; });
+        initQuestions();
+      } else {
+        $("q-meta").textContent = "加载题目失败：" + (data.error || "");
+      }
+    } catch (e) {
+      $("q-meta").textContent = "无法连接本机服务：" + e;
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initMethods();
+    loadConfig();
+    loadQuestions();
+    ["base_url", "api_key", "model", "embed_model", "embed_base_url", "embed_api_key", "temperature"].forEach(id => {
+      $(id).addEventListener("change", saveConfig);
+      $(id).addEventListener("input", saveConfig);
+    });
+    $("embed_local").addEventListener("change", () => { syncEmbedFields(); saveConfig(); });
+    $("remember").addEventListener("change", () => {
+      if (!$("remember").checked) sessionStorage.removeItem(STORE_KEY); else saveConfig();
+    });
+    $("btn-clear").addEventListener("click", () => {
+      ["base_url", "api_key", "model", "embed_model", "embed_base_url", "embed_api_key"].forEach(id => { $(id).value = ""; });
+      $("embed_local").checked = false;
+      $("temperature").value = 0;
+      syncEmbedFields();
+      sessionStorage.removeItem(STORE_KEY);
+      clear($("test-result"));
+    });
+    $("btn-test").addEventListener("click", testConnection);
+    $("q-select").addEventListener("change", updateQuestionMeta);
+    document.querySelectorAll('input[name="qmode"]').forEach(r => r.addEventListener("change", syncCustomPane));
+    $("custom-source").addEventListener("change", syncCustomTable);
+    $("btn-run").addEventListener("click", runSingle);
+    $("btn-eval").addEventListener("click", runEval);
+    $("btn-full").addEventListener("click", startFullEval);
+    pollFullJob();  // reflect a background full-eval job after reload
+    syncCustomPane();
+    syncCustomTable();
+    syncEmbedFields();
+  });
+})();
+</script>
+</body>
+</html>

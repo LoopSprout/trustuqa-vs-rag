@@ -1,0 +1,27 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "embed_model": "bge-m3",
+  "embed_base_url": "http://127.0.0.1:11434/v1",
+  "methods": [
+    "TrustUQA-LLM",
+    "TrustUQA-OracleQuery",
+    "Hybrid-RAG",
+    "Hybrid-RAG-k12",
+    "TableStruct-RAG",
+    "Rerank-RAG",
+    "RAG-OracleContext"
+  ],
+  "n_questions": 65,
+  "k": 5,
+  "max_attempts": 2,
+  "max_workers": 3,
+  "tag": "deepseek-v4.1-flash",
+  "elapsed_sec": 737.5,
+  "dense_error": null,
+  "client_stats": {
+    "calls": 459,
+    "prompt_tokens": 237160,
+    "completion_tokens": 56686,
+    "latency": 1985.9646928310394
+  }
+}

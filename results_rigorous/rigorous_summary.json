@@ -1,0 +1,856 @@
+{
+  "methods": {
+    "Hybrid-RAG": {
+      "n": 65,
+      "accuracy": [
+        0.7230769230769231,
+        0.6153846153846154,
+        0.8307692307692308
+      ],
+      "f1": 0.7633699633699634,
+      "answerable_accuracy": [
+        0.6842105263157895,
+        0.5614035087719298,
+        0.8070175438596491
+      ],
+      "unanswerable_accuracy": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "false_answer_rate_unanswerable": 0.0,
+      "refusal_rate_answerable": 0.07017543859649122,
+      "avg_calls": 1.0,
+      "prompt_tokens_total": 19669,
+      "completion_tokens_total": 3223,
+      "total_tokens": 22892,
+      "prompt_tokens_per_q": 302.6,
+      "completion_tokens_per_q": 49.58461538461538,
+      "tokens_per_q": 352.18461538461537,
+      "latency_per_q": 3.062484733874981,
+      "latency_p50": 2.953660249710083,
+      "latency_p95": 4.208246612548828,
+      "wall_per_q": 3.065046153846154,
+      "wall_p95": 4.2090000000000005,
+      "llm_latency_total": 199.06150770187378,
+      "tokens_per_correct": 487.06382978723406,
+      "latency_per_correct": 4.235351227699442,
+      "correct_count": 47,
+      "evidence_complete_rate": 0.6140350877192983,
+      "evidence_recall": 0.793233082706767,
+      "evidence_precision": 0.5508771929824561,
+      "accuracy_given_complete_evidence": 1.0,
+      "accuracy_given_incomplete_evidence": 0.18181818181818182,
+      "status_counts": {
+        "null": 65
+      },
+      "by_source": {
+        "table": 0.5555555555555556,
+        "kg": 0.7142857142857143,
+        "tkg": 1.0
+      },
+      "by_category": {
+        "count": 0.8,
+        "count_time": 1.0,
+        "intersection": 0.0,
+        "lookup_by_category": 1.0,
+        "lookup_by_number": 0.0,
+        "max": 0.6666666666666666,
+        "max_time": 1.0,
+        "mean": 0.0,
+        "min": 0.6666666666666666,
+        "min_time": 1.0,
+        "multi_condition": 1.0,
+        "negation_count": 0.0,
+        "one_hop": 1.0,
+        "one_hop_reverse": 1.0,
+        "position_at_time": 1.0,
+        "start_end": 1.0,
+        "time_point": 1.0,
+        "two_hop": 0.3333333333333333,
+        "unanswerable": 1.0
+      }
+    },
+    "Hybrid-RAG-k12": {
+      "n": 65,
+      "accuracy": [
+        0.9846153846153847,
+        0.9538461538461539,
+        1.0
+      ],
+      "f1": 0.9846153846153847,
+      "answerable_accuracy": [
+        0.9824561403508771,
+        0.9473684210526315,
+        1.0
+      ],
+      "unanswerable_accuracy": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "false_answer_rate_unanswerable": 0.0,
+      "refusal_rate_answerable": 0.017543859649122806,
+      "avg_calls": 1.0,
+      "prompt_tokens_total": 37186,
+      "completion_tokens_total": 3988,
+      "total_tokens": 41174,
+      "prompt_tokens_per_q": 572.0923076923077,
+      "completion_tokens_per_q": 61.353846153846156,
+      "tokens_per_q": 633.4461538461538,
+      "latency_per_q": 3.4973844124720648,
+      "latency_p50": 3.2433111667633057,
+      "latency_p95": 5.408737659454346,
+      "wall_per_q": 3.500169230769231,
+      "wall_p95": 5.4113999999999995,
+      "llm_latency_total": 227.3299868106842,
+      "tokens_per_correct": 643.34375,
+      "latency_per_correct": 3.5520310439169407,
+      "correct_count": 64,
+      "evidence_complete_rate": 0.9824561403508771,
+      "evidence_recall": 0.9912280701754386,
+      "evidence_precision": 0.3801169590643275,
+      "accuracy_given_complete_evidence": 1.0,
+      "accuracy_given_incomplete_evidence": 0.0,
+      "status_counts": {
+        "null": 65
+      },
+      "by_source": {
+        "table": 1.0,
+        "kg": 0.9523809523809523,
+        "tkg": 1.0
+      },
+      "by_category": {
+        "count": 1.0,
+        "count_time": 1.0,
+        "intersection": 1.0,
+        "lookup_by_category": 1.0,
+        "lookup_by_number": 1.0,
+        "max": 1.0,
+        "max_time": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "min_time": 1.0,
+        "multi_condition": 1.0,
+        "negation_count": 1.0,
+        "one_hop": 1.0,
+        "one_hop_reverse": 1.0,
+        "position_at_time": 1.0,
+        "start_end": 1.0,
+        "time_point": 1.0,
+        "two_hop": 0.8333333333333334,
+        "unanswerable": 1.0
+      }
+    },
+    "TableStruct-RAG": {
+      "n": 65,
+      "accuracy": [
+        0.9076923076923077,
+        0.8307692307692308,
+        0.9692307692307692
+      ],
+      "f1": 0.9282051282051282,
+      "answerable_accuracy": [
+        0.8947368421052632,
+        0.8070175438596491,
+        0.9649122807017544
+      ],
+      "unanswerable_accuracy": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "false_answer_rate_unanswerable": 0.0,
+      "refusal_rate_answerable": 0.07017543859649122,
+      "avg_calls": 1.0,
+      "prompt_tokens_total": 25501,
+      "completion_tokens_total": 4025,
+      "total_tokens": 29526,
+      "prompt_tokens_per_q": 392.32307692307694,
+      "completion_tokens_per_q": 61.92307692307692,
+      "tokens_per_q": 454.24615384615385,
+      "latency_per_q": 3.6356454152327315,
+      "latency_p50": 3.297372341156006,
+      "latency_p95": 5.553950834274292,
+      "wall_per_q": 3.6379230769230775,
+      "wall_p95": 5.558,
+      "llm_latency_total": 236.31695199012756,
+      "tokens_per_correct": 500.4406779661017,
+      "latency_per_correct": 4.00537206762928,
+      "correct_count": 59,
+      "evidence_complete_rate": 0.8947368421052632,
+      "evidence_recall": 0.9569757727652465,
+      "evidence_precision": 0.5023391812865498,
+      "accuracy_given_complete_evidence": 1.0,
+      "accuracy_given_incomplete_evidence": 0.0,
+      "status_counts": {
+        "null": 65
+      },
+      "by_source": {
+        "table": 1.0,
+        "kg": 0.7142857142857143,
+        "tkg": 1.0
+      },
+      "by_category": {
+        "count": 1.0,
+        "count_time": 1.0,
+        "intersection": 0.0,
+        "lookup_by_category": 1.0,
+        "lookup_by_number": 1.0,
+        "max": 1.0,
+        "max_time": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "min_time": 1.0,
+        "multi_condition": 1.0,
+        "negation_count": 1.0,
+        "one_hop": 1.0,
+        "one_hop_reverse": 1.0,
+        "position_at_time": 1.0,
+        "start_end": 1.0,
+        "time_point": 1.0,
+        "two_hop": 0.3333333333333333,
+        "unanswerable": 1.0
+      }
+    },
+    "Rerank-RAG": {
+      "n": 65,
+      "accuracy": [
+        0.9230769230769231,
+        0.8611538461538464,
+        0.9846153846153847
+      ],
+      "f1": 0.9230769230769231,
+      "answerable_accuracy": [
+        0.9122807017543859,
+        0.8416666666666668,
+        0.9824561403508771
+      ],
+      "unanswerable_accuracy": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "false_answer_rate_unanswerable": 0.0,
+      "refusal_rate_answerable": 0.0,
+      "avg_calls": 2.0,
+      "prompt_tokens_total": 79922,
+      "completion_tokens_total": 29794,
+      "total_tokens": 109716,
+      "prompt_tokens_per_q": 1229.5692307692307,
+      "completion_tokens_per_q": 458.3692307692308,
+      "tokens_per_q": 1687.9384615384615,
+      "latency_per_q": 11.696013520314143,
+      "latency_p50": 11.042425870895386,
+      "latency_p95": 18.8257107257843,
+      "wall_per_q": 13.582230769230769,
+      "wall_p95": 33.33579999999999,
+      "llm_latency_total": 760.2408788204193,
+      "tokens_per_correct": 1828.6,
+      "latency_per_correct": 12.670681313673656,
+      "correct_count": 60,
+      "evidence_complete_rate": 0.7719298245614035,
+      "evidence_recall": 0.9193817878028404,
+      "evidence_precision": 0.8479532163742689,
+      "accuracy_given_complete_evidence": 1.0,
+      "accuracy_given_incomplete_evidence": 0.6153846153846154,
+      "status_counts": {
+        "null": 65
+      },
+      "by_source": {
+        "table": 0.8148148148148148,
+        "kg": 1.0,
+        "tkg": 1.0
+      },
+      "by_category": {
+        "count": 1.0,
+        "count_time": 1.0,
+        "intersection": 1.0,
+        "lookup_by_category": 1.0,
+        "lookup_by_number": 1.0,
+        "max": 1.0,
+        "max_time": 1.0,
+        "mean": 0.0,
+        "min": 1.0,
+        "min_time": 1.0,
+        "multi_condition": 1.0,
+        "negation_count": 0.3333333333333333,
+        "one_hop": 1.0,
+        "one_hop_reverse": 1.0,
+        "position_at_time": 1.0,
+        "start_end": 1.0,
+        "time_point": 1.0,
+        "two_hop": 1.0,
+        "unanswerable": 1.0
+      }
+    },
+    "RAG-Balanced": {
+      "n": 65,
+      "accuracy": [
+        0.9846153846153847,
+        0.9538461538461539,
+        1.0
+      ],
+      "f1": 0.9846153846153847,
+      "answerable_accuracy": [
+        0.9824561403508771,
+        0.9473684210526315,
+        1.0
+      ],
+      "unanswerable_accuracy": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "false_answer_rate_unanswerable": 0.0,
+      "refusal_rate_answerable": 0.017543859649122806,
+      "avg_calls": 1.0,
+      "prompt_tokens_total": 35324,
+      "completion_tokens_total": 4120,
+      "total_tokens": 39444,
+      "prompt_tokens_per_q": 543.4461538461538,
+      "completion_tokens_per_q": 63.38461538461539,
+      "tokens_per_q": 606.8307692307692,
+      "latency_per_q": 3.6838243851294883,
+      "latency_p50": 3.297372341156006,
+      "latency_p95": 6.207079505920407,
+      "wall_per_q": 3.686784615384615,
+      "wall_p95": 6.207399999999997,
+      "llm_latency_total": 239.44858503341675,
+      "tokens_per_correct": 616.3125,
+      "latency_per_correct": 3.7413841411471367,
+      "correct_count": 64,
+      "evidence_complete_rate": 0.9824561403508771,
+      "evidence_recall": 0.9912280701754386,
+      "evidence_precision": 0.3801169590643275,
+      "accuracy_given_complete_evidence": 1.0,
+      "accuracy_given_incomplete_evidence": 0.0,
+      "status_counts": {
+        "null": 65
+      },
+      "by_source": {
+        "table": 1.0,
+        "kg": 0.9523809523809523,
+        "tkg": 1.0
+      },
+      "by_category": {
+        "count": 1.0,
+        "count_time": 1.0,
+        "intersection": 1.0,
+        "lookup_by_category": 1.0,
+        "lookup_by_number": 1.0,
+        "max": 1.0,
+        "max_time": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "min_time": 1.0,
+        "multi_condition": 1.0,
+        "negation_count": 1.0,
+        "one_hop": 1.0,
+        "one_hop_reverse": 1.0,
+        "position_at_time": 1.0,
+        "start_end": 1.0,
+        "time_point": 1.0,
+        "two_hop": 0.8333333333333334,
+        "unanswerable": 1.0
+      }
+    },
+    "RAG-Pro-v2": {
+      "n": 65,
+      "accuracy": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "f1": 1.0,
+      "answerable_accuracy": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "unanswerable_accuracy": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "false_answer_rate_unanswerable": 0.0,
+      "refusal_rate_answerable": 0.0,
+      "avg_calls": 1.5846153846153845,
+      "prompt_tokens_total": 59282,
+      "completion_tokens_total": 19920,
+      "total_tokens": 79202,
+      "prompt_tokens_per_q": 912.0307692307692,
+      "completion_tokens_per_q": 306.46153846153845,
+      "tokens_per_q": 1218.4923076923078,
+      "latency_per_q": 8.641211817814753,
+      "latency_p50": 8.175980806350708,
+      "latency_p95": 16.798744058609007,
+      "wall_per_q": 9.883907692307691,
+      "wall_p95": 28.645399999999967,
+      "llm_latency_total": 561.678768157959,
+      "tokens_per_correct": 1218.4923076923078,
+      "latency_per_correct": 8.641211817814753,
+      "correct_count": 65,
+      "evidence_complete_rate": 0.9824561403508771,
+      "evidence_recall": 0.9924812030075187,
+      "evidence_precision": 0.7105263157894737,
+      "accuracy_given_complete_evidence": 1.0,
+      "accuracy_given_incomplete_evidence": 1.0,
+      "status_counts": {
+        "null": 65
+      },
+      "by_source": {
+        "table": 1.0,
+        "kg": 1.0,
+        "tkg": 1.0
+      },
+      "by_category": {
+        "count": 1.0,
+        "count_time": 1.0,
+        "intersection": 1.0,
+        "lookup_by_category": 1.0,
+        "lookup_by_number": 1.0,
+        "max": 1.0,
+        "max_time": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "min_time": 1.0,
+        "multi_condition": 1.0,
+        "negation_count": 1.0,
+        "one_hop": 1.0,
+        "one_hop_reverse": 1.0,
+        "position_at_time": 1.0,
+        "start_end": 1.0,
+        "time_point": 1.0,
+        "two_hop": 1.0,
+        "unanswerable": 1.0
+      }
+    },
+    "RAG-OracleContext": {
+      "n": 65,
+      "accuracy": [
+        0.9846153846153847,
+        0.9538461538461539,
+        1.0
+      ],
+      "f1": 0.9846153846153847,
+      "answerable_accuracy": [
+        0.9824561403508771,
+        0.9473684210526315,
+        1.0
+      ],
+      "unanswerable_accuracy": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "false_answer_rate_unanswerable": 0.0,
+      "refusal_rate_answerable": 0.017543859649122806,
+      "avg_calls": 1.0,
+      "prompt_tokens_total": 18093,
+      "completion_tokens_total": 3725,
+      "total_tokens": 21818,
+      "prompt_tokens_per_q": 278.3538461538462,
+      "completion_tokens_per_q": 57.30769230769231,
+      "tokens_per_q": 335.66153846153844,
+      "latency_per_q": 3.528903084534865,
+      "latency_p50": 3.197983741760254,
+      "latency_p95": 5.538257122039795,
+      "wall_per_q": 3.5298769230769227,
+      "wall_p95": 5.538,
+      "llm_latency_total": 229.37870049476624,
+      "tokens_per_correct": 340.90625,
+      "latency_per_correct": 3.5840421952307224,
+      "correct_count": 64,
+      "evidence_complete_rate": 1.0,
+      "evidence_recall": 1.0,
+      "evidence_precision": 1.0,
+      "accuracy_given_complete_evidence": 0.9824561403508771,
+      "accuracy_given_incomplete_evidence": null,
+      "status_counts": {
+        "null": 65
+      },
+      "by_source": {
+        "table": 0.9629629629629629,
+        "kg": 1.0,
+        "tkg": 1.0
+      },
+      "by_category": {
+        "count": 1.0,
+        "count_time": 1.0,
+        "intersection": 1.0,
+        "lookup_by_category": 1.0,
+        "lookup_by_number": 0.6666666666666666,
+        "max": 1.0,
+        "max_time": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "min_time": 1.0,
+        "multi_condition": 1.0,
+        "negation_count": 1.0,
+        "one_hop": 1.0,
+        "one_hop_reverse": 1.0,
+        "position_at_time": 1.0,
+        "start_end": 1.0,
+        "time_point": 1.0,
+        "two_hop": 1.0,
+        "unanswerable": 1.0
+      }
+    },
+    "TrustUQA-LLM": {
+      "n": 65,
+      "accuracy": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "f1": 1.0,
+      "answerable_accuracy": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "unanswerable_accuracy": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "false_answer_rate_unanswerable": 0.0,
+      "refusal_rate_answerable": 0.0,
+      "avg_calls": 1.0615384615384615,
+      "prompt_tokens_total": 56789,
+      "completion_tokens_total": 11931,
+      "total_tokens": 68720,
+      "prompt_tokens_per_q": 873.6769230769231,
+      "completion_tokens_per_q": 183.55384615384617,
+      "tokens_per_q": 1057.2307692307693,
+      "latency_per_q": 5.13287180020259,
+      "latency_p50": 4.538665294647217,
+      "latency_p95": 8.245428943634032,
+      "wall_per_q": 5.480984615384616,
+      "wall_p95": 10.679799999999991,
+      "llm_latency_total": 333.63666701316833,
+      "tokens_per_correct": 1057.2307692307693,
+      "latency_per_correct": 5.13287180020259,
+      "correct_count": 65,
+      "evidence_complete_rate": null,
+      "evidence_recall": null,
+      "evidence_precision": null,
+      "accuracy_given_complete_evidence": null,
+      "accuracy_given_incomplete_evidence": null,
+      "status_counts": {
+        "error": 1,
+        "refusal": 5,
+        "ok": 57,
+        "empty": 2
+      },
+      "by_source": {
+        "table": 1.0,
+        "kg": 1.0,
+        "tkg": 1.0
+      },
+      "by_category": {
+        "count": 1.0,
+        "count_time": 1.0,
+        "intersection": 1.0,
+        "lookup_by_category": 1.0,
+        "lookup_by_number": 1.0,
+        "max": 1.0,
+        "max_time": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "min_time": 1.0,
+        "multi_condition": 1.0,
+        "negation_count": 1.0,
+        "one_hop": 1.0,
+        "one_hop_reverse": 1.0,
+        "position_at_time": 1.0,
+        "start_end": 1.0,
+        "time_point": 1.0,
+        "two_hop": 1.0,
+        "unanswerable": 1.0
+      }
+    },
+    "TrustUQA-OracleQuery": {
+      "n": 65,
+      "accuracy": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "f1": 1.0,
+      "answerable_accuracy": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "unanswerable_accuracy": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "false_answer_rate_unanswerable": 0.0,
+      "refusal_rate_answerable": 0.0,
+      "avg_calls": 0.0,
+      "prompt_tokens_total": 0,
+      "completion_tokens_total": 0,
+      "total_tokens": 0,
+      "prompt_tokens_per_q": 0.0,
+      "completion_tokens_per_q": 0.0,
+      "tokens_per_q": 0.0,
+      "latency_per_q": 0.0,
+      "latency_p50": 0.0,
+      "latency_p95": 0.0,
+      "wall_per_q": 7.692307692307693e-05,
+      "wall_p95": 0.001,
+      "llm_latency_total": 0.0,
+      "tokens_per_correct": 0.0,
+      "latency_per_correct": 0.0,
+      "correct_count": 65,
+      "evidence_complete_rate": null,
+      "evidence_recall": null,
+      "evidence_precision": null,
+      "accuracy_given_complete_evidence": null,
+      "accuracy_given_incomplete_evidence": null,
+      "status_counts": {
+        "unanswerable_oracle": 8,
+        "ok": 57
+      },
+      "by_source": {
+        "table": 1.0,
+        "kg": 1.0,
+        "tkg": 1.0
+      },
+      "by_category": {
+        "count": 1.0,
+        "count_time": 1.0,
+        "intersection": 1.0,
+        "lookup_by_category": 1.0,
+        "lookup_by_number": 1.0,
+        "max": 1.0,
+        "max_time": 1.0,
+        "mean": 1.0,
+        "min": 1.0,
+        "min_time": 1.0,
+        "multi_condition": 1.0,
+        "negation_count": 1.0,
+        "one_hop": 1.0,
+        "one_hop_reverse": 1.0,
+        "position_at_time": 1.0,
+        "start_end": 1.0,
+        "time_point": 1.0,
+        "two_hop": 1.0,
+        "unanswerable": 1.0
+      }
+    }
+  },
+  "paired_vs_trustuqa": {
+    "Hybrid-RAG": {
+      "diff": 0.27692307692307694,
+      "ci": [
+        0.16923076923076924,
+        0.38461538461538464
+      ],
+      "b": 18,
+      "c": 0,
+      "p": 7.62939453125e-06
+    },
+    "Hybrid-RAG-k12": {
+      "diff": 0.015384615384615385,
+      "ci": [
+        0.0,
+        0.046153846153846156
+      ],
+      "b": 1,
+      "c": 0,
+      "p": 1.0
+    },
+    "TableStruct-RAG": {
+      "diff": 0.09230769230769231,
+      "ci": [
+        0.03076923076923077,
+        0.16923076923076924
+      ],
+      "b": 6,
+      "c": 0,
+      "p": 0.03125
+    },
+    "Rerank-RAG": {
+      "diff": 0.07692307692307693,
+      "ci": [
+        0.015384615384615385,
+        0.13884615384615526
+      ],
+      "b": 5,
+      "c": 0,
+      "p": 0.0625
+    },
+    "RAG-Balanced": {
+      "diff": 0.015384615384615385,
+      "ci": [
+        0.0,
+        0.046153846153846156
+      ],
+      "b": 1,
+      "c": 0,
+      "p": 1.0
+    },
+    "RAG-Pro-v2": {
+      "diff": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "b": 0,
+      "c": 0,
+      "p": 1.0
+    },
+    "RAG-OracleContext": {
+      "diff": 0.015384615384615385,
+      "ci": [
+        0.0,
+        0.046153846153846156
+      ],
+      "b": 1,
+      "c": 0,
+      "p": 1.0
+    },
+    "TrustUQA-OracleQuery": {
+      "diff": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "b": 0,
+      "c": 0,
+      "p": 1.0
+    }
+  },
+  "paired_vs_hybrid": {
+    "Hybrid-RAG": {
+      "diff": 0.0,
+      "ci": [
+        0.0,
+        0.0
+      ],
+      "b": 0,
+      "c": 0,
+      "p": 1.0
+    },
+    "Hybrid-RAG-k12": {
+      "diff": -0.26153846153846155,
+      "ci": [
+        -0.36923076923076925,
+        -0.15384615384615385
+      ],
+      "b": 0,
+      "c": 17,
+      "p": 1.52587890625e-05
+    },
+    "TableStruct-RAG": {
+      "diff": -0.18461538461538463,
+      "ci": [
+        -0.27692307692307694,
+        -0.09230769230769231
+      ],
+      "b": 0,
+      "c": 12,
+      "p": 0.00048828125
+    },
+    "Rerank-RAG": {
+      "diff": -0.2,
+      "ci": [
+        -0.3076923076923077,
+        -0.1076923076923077
+      ],
+      "b": 0,
+      "c": 13,
+      "p": 0.000244140625
+    },
+    "RAG-Balanced": {
+      "diff": -0.26153846153846155,
+      "ci": [
+        -0.36923076923076925,
+        -0.15384615384615385
+      ],
+      "b": 0,
+      "c": 17,
+      "p": 1.52587890625e-05
+    },
+    "RAG-Pro-v2": {
+      "diff": -0.27692307692307694,
+      "ci": [
+        -0.38461538461538464,
+        -0.16923076923076924
+      ],
+      "b": 0,
+      "c": 18,
+      "p": 7.62939453125e-06
+    },
+    "RAG-OracleContext": {
+      "diff": -0.26153846153846155,
+      "ci": [
+        -0.36923076923076925,
+        -0.15384615384615385
+      ],
+      "b": 0,
+      "c": 17,
+      "p": 1.52587890625e-05
+    },
+    "TrustUQA-OracleQuery": {
+      "diff": -0.27692307692307694,
+      "ci": [
+        -0.38461538461538464,
+        -0.16923076923076924
+      ],
+      "b": 0,
+      "c": 18,
+      "p": 7.62939453125e-06
+    }
+  },
+  "replication": {
+    "Hybrid-RAG": {
+      "agreement": 1.0,
+      "n": 65
+    },
+    "Hybrid-RAG-k12": {
+      "agreement": 0.9846153846153847,
+      "n": 65
+    },
+    "TableStruct-RAG": {
+      "agreement": 1.0,
+      "n": 65
+    },
+    "Rerank-RAG": {
+      "agreement": 1.0,
+      "n": 65
+    },
+    "RAG-Balanced": {
+      "agreement": 1.0,
+      "n": 65
+    },
+    "RAG-Pro-v2": {
+      "agreement": 1.0,
+      "n": 65
+    },
+    "RAG-OracleContext": {
+      "agreement": 0.9846153846153847,
+      "n": 65
+    },
+    "TrustUQA-LLM": {
+      "agreement": 1.0,
+      "n": 65
+    },
+    "TrustUQA-OracleQuery": {
+      "agreement": 1.0,
+      "n": 65
+    }
+  },
+  "pareto_frontier": [
+    "Hybrid-RAG",
+    "Hybrid-RAG-k12",
+    "TableStruct-RAG",
+    "RAG-Balanced",
+    "TrustUQA-LLM"
+  ]
+}

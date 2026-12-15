@@ -1,0 +1,4500 @@
+{
+  "LLM-Direct": [
+    {
+      "qid": "tab_books_01",
+      "source": "table",
+      "category": "lookup_by_category",
+      "question": "体裁是推理的书有哪些？",
+      "gold": [
+        "雾港迷踪",
+        "银月谜案"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:books:row:10",
+        "table:books:row:4"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "出版年大于 2005 年的书有哪些？",
+      "gold": [
+        "星海彼岸",
+        "风起云间",
+        "万物简录",
+        "银河信使",
+        "银月谜案",
+        "量子微光"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:12",
+        "table:books:row:5",
+        "table:books:row:7",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_03",
+      "source": "table",
+      "category": "multi_condition",
+      "question": "体裁是科幻且出版年大于 2005 年的书有哪些？",
+      "gold": [
+        "星海彼岸",
+        "银河信使"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_04",
+      "source": "table",
+      "category": "count",
+      "question": "体裁是小说的书有多少本？",
+      "gold": [
+        "5"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:books:row:11",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:5",
+        "table:books:row:8"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_05",
+      "source": "table",
+      "category": "max",
+      "question": "所有书籍中最高的评分是多少？",
+      "gold": [
+        "9.4"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_06",
+      "source": "table",
+      "category": "min",
+      "question": "所有书籍中最少的页数是多少？",
+      "gold": [
+        "191"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有书籍的平均页数是多少？",
+      "gold": [
+        "360.58"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是小说的书有多少本？",
+      "gold": [
+        "7"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_01",
+      "source": "table",
+      "category": "lookup_by_category",
+      "question": "部门是产品部的员工有哪些？",
+      "gold": [
+        "刘洋",
+        "陈静",
+        "孙悦"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:employees:row:11",
+        "table:employees:row:4",
+        "table:employees:row:5"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "薪资高于 30000 的员工有哪些？",
+      "gold": [
+        "张伟",
+        "李娜",
+        "陈静",
+        "赵敏",
+        "吴磊",
+        "马超"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:5",
+        "table:employees:row:7",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_03",
+      "source": "table",
+      "category": "multi_condition",
+      "question": "部门是研发部且薪资高于 30000 的员工有哪些？",
+      "gold": [
+        "张伟",
+        "李娜",
+        "吴磊",
+        "马超"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_04",
+      "source": "table",
+      "category": "count",
+      "question": "部门是研发部的员工有多少人？",
+      "gold": [
+        "5"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_05",
+      "source": "table",
+      "category": "max",
+      "question": "所有员工中最高的薪资是多少？",
+      "gold": [
+        "55000"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_06",
+      "source": "table",
+      "category": "min",
+      "question": "所有员工中最低的薪资是多少？",
+      "gold": [
+        "18000"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有员工的平均薪资是多少？",
+      "gold": [
+        "32083.33"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是研发部的员工有多少人？",
+      "gold": [
+        "7"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_01",
+      "source": "table",
+      "category": "lookup_by_category",
+      "question": "类型是科幻的电影有哪些？",
+      "gold": [
+        "星海远征",
+        "梦之边境",
+        "时空回响"
+      ],
+      "prediction": "《星际穿越》、《盗梦空间》、《流浪地球》、《阿凡达》、《黑客帝国》、《2001太空漫游》、《银翼杀手》、《终结者》、《星球大战》、《火星救援》",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:7",
+        "table:movies:row:8"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "票房高于 10 亿的电影有哪些？",
+      "gold": [
+        "星海远征",
+        "灵珠闹海",
+        "孤狼行动",
+        "微光之城",
+        "碧海突围"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:11",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_03",
+      "source": "table",
+      "category": "multi_condition",
+      "question": "类型是科幻且年份大于 2010 的电影有哪些？",
+      "gold": [
+        "星海远征",
+        "时空回响"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:8"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_04",
+      "source": "table",
+      "category": "count",
+      "question": "类型是喜剧的电影有多少部？",
+      "gold": [
+        "3"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:movies:row:10",
+        "table:movies:row:12",
+        "table:movies:row:3"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_05",
+      "source": "table",
+      "category": "max",
+      "question": "所有电影中最高的票房是多少？",
+      "gold": [
+        "56.9"
+      ],
+      "prediction": "2923706026",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:10",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:2",
+        "table:movies:row:3",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6",
+        "table:movies:row:7",
+        "table:movies:row:8",
+        "table:movies:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_06",
+      "source": "table",
+      "category": "min",
+      "question": "所有电影中最短的时长是多少？",
+      "gold": [
+        "95"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:10",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:2",
+        "table:movies:row:3",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6",
+        "table:movies:row:7",
+        "table:movies:row:8",
+        "table:movies:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有电影的平均票房是多少？",
+      "gold": [
+        "20.75"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:10",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:2",
+        "table:movies:row:3",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6",
+        "table:movies:row:7",
+        "table:movies:row:8",
+        "table:movies:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是动作片的电影有多少部？",
+      "gold": [
+        "10"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:10",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:2",
+        "table:movies:row:3",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6",
+        "table:movies:row:7",
+        "table:movies:row:8",
+        "table:movies:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_01",
+      "source": "kg",
+      "category": "one_hop",
+      "question": "沈知远出生于哪个城市？",
+      "gold": [
+        "云州"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:0"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_02",
+      "source": "kg",
+      "category": "one_hop",
+      "question": "林若溪获得过什么奖？",
+      "gold": [
+        "星火奖"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:10"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_03",
+      "source": "kg",
+      "category": "one_hop",
+      "question": "顾北辰在哪所大学就读？",
+      "gold": [
+        "北辰大学"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:19"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_04",
+      "source": "kg",
+      "category": "one_hop",
+      "question": "苏蔓的研究领域是什么？",
+      "gold": [
+        "生物工程"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:26"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_05",
+      "source": "kg",
+      "category": "one_hop",
+      "question": "陈一鸣任职于哪家公司？",
+      "gold": [
+        "星河科技"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:30"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_06",
+      "source": "kg",
+      "category": "one_hop_reverse",
+      "question": "谁出生于临海？",
+      "gold": [
+        "林若溪",
+        "苏蔓"
+      ],
+      "prediction": "朱洗、冯德培、王士性、徐中约",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:23",
+        "kg:t:6"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_07",
+      "source": "kg",
+      "category": "one_hop_reverse",
+      "question": "谁获得了青藤奖？",
+      "gold": [
+        "周予安",
+        "江阔",
+        "许清和"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:16",
+        "kg:t:38",
+        "kg:t:49"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_08",
+      "source": "kg",
+      "category": "one_hop_reverse",
+      "question": "谁的研究领域是量子计算？",
+      "gold": [
+        "白露",
+        "陈一鸣"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:31",
+        "kg:t:54"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_09",
+      "source": "kg",
+      "category": "intersection",
+      "question": "获得华光奖的人中，谁出生于云州？",
+      "gold": [
+        "沈知远",
+        "顾北辰"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:0",
+        "kg:t:18",
+        "kg:t:22",
+        "kg:t:27",
+        "kg:t:4",
+        "kg:t:45",
+        "kg:t:55"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_10",
+      "source": "kg",
+      "category": "intersection",
+      "question": "在星河科技任职的人中，谁的研究领域是人工智能？",
+      "gold": [
+        "江阔",
+        "沈知远"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:2",
+        "kg:t:21",
+        "kg:t:3",
+        "kg:t:30",
+        "kg:t:47",
+        "kg:t:48"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_11",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "陈一鸣的导师就读于哪所大学？",
+      "gold": [
+        "北辰大学"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:1",
+        "kg:t:33"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_12",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "林若溪的导师在哪里任职？",
+      "gold": [
+        "青川生物"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:11",
+        "kg:t:25"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_13",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "唐雪的导师就读于哪所大学？",
+      "gold": [
+        "北辰大学"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:13",
+        "kg:t:44"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_14",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "沈知远的导师出生于哪个城市？",
+      "gold": [
+        "云州"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:18",
+        "kg:t:5"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_15",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "沈知远任职的公司总部位于哪里？",
+      "gold": [
+        "云州"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:2",
+        "kg:t:56"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_16",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "林若溪任职的公司总部位于哪里？",
+      "gold": [
+        "临海"
+      ],
+      "prediction": "宁海",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:57",
+        "kg:t:8"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_17",
+      "source": "kg",
+      "category": "count",
+      "question": "任职于北辰大学的人有多少位？",
+      "gold": [
+        "2"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:20",
+        "kg:t:36"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_18",
+      "source": "kg",
+      "category": "count",
+      "question": "获得星火奖的人有多少位？",
+      "gold": [
+        "3"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "kg:t:10",
+        "kg:t:32",
+        "kg:t:43"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_20",
+      "source": "kg",
+      "category": "unanswerable",
+      "question": "谁出生于松原并获得过华光奖？",
+      "gold": [
+        "无法回答"
+      ],
+      "prediction": "江风益",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [],
+      "extra_queries": null
+    },
+    {
+      "qid": "tkg_01",
+      "source": "tkg",
+      "category": "time_point",
+      "question": "2017 年谁担任首席执行官？",
+      "gold": [
+        "沈知远"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "tkg:0"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tkg_02",
+      "source": "tkg",
+      "category": "time_point",
+      "question": "2022 年谁担任技术总监？",
+      "gold": [
+        "林若溪",
+        "陈一鸣"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "tkg:1",
+        "tkg:5"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tkg_03",
+      "source": "tkg",
+      "category": "time_point",
+      "question": "2016 年谁担任财务总监？",
+      "gold": [
+        "周予安"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "tkg:2"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tkg_04",
+      "source": "tkg",
+      "category": "time_point",
+      "question": "2019 年谁担任首席科学家？",
+      "gold": [
+        "白露",
+        "顾北辰"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "tkg:3",
+        "tkg:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tkg_05",
+      "source": "tkg",
+      "category": "start_end",
+      "question": "林若溪从哪一年开始担任技术总监？",
+      "gold": [
+        "2018"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "tkg:1"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tkg_06",
+      "source": "tkg",
+      "category": "start_end",
+      "question": "顾北辰担任首席科学家到哪一年结束？",
+      "gold": [
+        "2023"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "tkg:3"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tkg_07",
+      "source": "tkg",
+      "category": "start_end",
+      "question": "许清和从哪一年开始担任首席执行官？",
+      "gold": [
+        "2021"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "tkg:6"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tkg_08",
+      "source": "tkg",
+      "category": "start_end",
+      "question": "唐雪担任财务总监到哪一年结束？",
+      "gold": [
+        "2023"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "tkg:7"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tkg_09",
+      "source": "tkg",
+      "category": "min_time",
+      "question": "所有担任过技术总监的人中，最早的开始年份是哪一年？",
+      "gold": [
+        "2015"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "tkg:1",
+        "tkg:5",
+        "tkg:8"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tkg_10",
+      "source": "tkg",
+      "category": "max_time",
+      "question": "所有担任过首席执行官的人中，最晚的结束年份是哪一年？",
+      "gold": [
+        "2026"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "tkg:0",
+        "tkg:11",
+        "tkg:13",
+        "tkg:6"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tkg_11",
+      "source": "tkg",
+      "category": "count_time",
+      "question": "2020 年有多少人担任首席执行官？",
+      "gold": [
+        "2"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "tkg:0",
+        "tkg:13"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tkg_12",
+      "source": "tkg",
+      "category": "count_time",
+      "question": "2022 年有多少人担任首席科学家？",
+      "gold": [
+        "4"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "tkg:10",
+        "tkg:3",
+        "tkg:4",
+        "tkg:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tkg_15",
+      "source": "tkg",
+      "category": "count_time",
+      "question": "2018 年有多少人担任技术总监？",
+      "gold": [
+        "2"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "tkg:1",
+        "tkg:8"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tkg_13",
+      "source": "tkg",
+      "category": "position_at_time",
+      "question": "2021 年林若溪担任什么职位？",
+      "gold": [
+        "技术总监"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "tkg:1",
+        "tkg:11"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tkg_14",
+      "source": "tkg",
+      "category": "position_at_time",
+      "question": "2017 年沈知远担任什么职位？",
+      "gold": [
+        "首席执行官"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "tkg:0",
+        "tkg:10"
+      ],
+      "extra_queries": null
+    }
+  ],
+  "BM25-RAG": [
+    {
+      "qid": "tab_books_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "出版年大于 2005 年的书有哪些？",
+      "gold": [
+        "星海彼岸",
+        "风起云间",
+        "万物简录",
+        "银河信使",
+        "银月谜案",
+        "量子微光"
+      ],
+      "prediction": "风起云间、银月谜案",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:8",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:10"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:12",
+        "table:books:row:5",
+        "table:books:row:7",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_05",
+      "source": "table",
+      "category": "max",
+      "question": "所有书籍中最高的评分是多少？",
+      "gold": [
+        "9.4"
+      ],
+      "prediction": "9.3",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:8",
+        "table:books:row:10"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_06",
+      "source": "table",
+      "category": "min",
+      "question": "所有书籍中最少的页数是多少？",
+      "gold": [
+        "191"
+      ],
+      "prediction": "210",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:8",
+        "table:books:row:10"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有书籍的平均页数是多少？",
+      "gold": [
+        "360.58"
+      ],
+      "prediction": "349.6",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:8",
+        "table:books:row:10"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是小说的书有多少本？",
+      "gold": [
+        "7"
+      ],
+      "prediction": "0",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:5",
+        "table:books:row:8",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:11"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "薪资高于 30000 的员工有哪些？",
+      "gold": [
+        "张伟",
+        "李娜",
+        "陈静",
+        "赵敏",
+        "吴磊",
+        "马超"
+      ],
+      "prediction": "张伟、李娜、陈静",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:4",
+        "table:employees:row:1",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:5"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:5",
+        "table:employees:row:7",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_05",
+      "source": "table",
+      "category": "max",
+      "question": "所有员工中最高的薪资是多少？",
+      "gold": [
+        "55000"
+      ],
+      "prediction": "42000",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:1",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_06",
+      "source": "table",
+      "category": "min",
+      "question": "所有员工中最低的薪资是多少？",
+      "gold": [
+        "18000"
+      ],
+      "prediction": "25000",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:1",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有员工的平均薪资是多少？",
+      "gold": [
+        "32083.33"
+      ],
+      "prediction": "33800",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:1",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是研发部的员工有多少人？",
+      "gold": [
+        "7"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:1",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:9",
+        "table:employees:row:12"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "票房高于 10 亿的电影有哪些？",
+      "gold": [
+        "星海远征",
+        "灵珠闹海",
+        "孤狼行动",
+        "微光之城",
+        "碧海突围"
+      ],
+      "prediction": "星海远征、孤狼行动",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:movies:row:10",
+        "table:movies:row:12",
+        "table:movies:row:1",
+        "table:movies:row:3",
+        "table:movies:row:5"
+      ],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:11",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有电影的平均票房是多少？",
+      "gold": [
+        "20.75"
+      ],
+      "prediction": "23.4",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:movies:row:9",
+        "table:movies:row:12",
+        "table:movies:row:1",
+        "table:movies:row:3",
+        "table:movies:row:5"
+      ],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:10",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:2",
+        "table:movies:row:3",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6",
+        "table:movies:row:7",
+        "table:movies:row:8",
+        "table:movies:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是动作片的电影有多少部？",
+      "gold": [
+        "10"
+      ],
+      "prediction": "3",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:movies:row:5",
+        "table:movies:row:11",
+        "table:movies:row:9",
+        "table:movies:row:4",
+        "table:movies:row:12"
+      ],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:10",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:2",
+        "table:movies:row:3",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6",
+        "table:movies:row:7",
+        "table:movies:row:8",
+        "table:movies:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_09",
+      "source": "kg",
+      "category": "intersection",
+      "question": "获得华光奖的人中，谁出生于云州？",
+      "gold": [
+        "沈知远",
+        "顾北辰"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:27",
+        "kg:t:55",
+        "kg:t:4",
+        "kg:t:22",
+        "kg:t:45"
+      ],
+      "gold_evidence": [
+        "kg:t:0",
+        "kg:t:18",
+        "kg:t:22",
+        "kg:t:27",
+        "kg:t:4",
+        "kg:t:45",
+        "kg:t:55"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_12",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "林若溪的导师在哪里任职？",
+      "gold": [
+        "青川生物"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:11",
+        "kg:t:8",
+        "kg:t:6",
+        "kg:t:10",
+        "kg:t:9"
+      ],
+      "gold_evidence": [
+        "kg:t:11",
+        "kg:t:25"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_14",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "沈知远的导师出生于哪个城市？",
+      "gold": [
+        "云州"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:0",
+        "kg:t:50",
+        "kg:t:5",
+        "kg:t:33",
+        "kg:t:23"
+      ],
+      "gold_evidence": [
+        "kg:t:18",
+        "kg:t:5"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_15",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "沈知远任职的公司总部位于哪里？",
+      "gold": [
+        "云州"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:58",
+        "kg:t:56",
+        "kg:t:57",
+        "kg:t:59",
+        "kg:t:62"
+      ],
+      "gold_evidence": [
+        "kg:t:2",
+        "kg:t:56"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tkg_11",
+      "source": "tkg",
+      "category": "count_time",
+      "question": "2020 年有多少人担任首席执行官？",
+      "gold": [
+        "2"
+      ],
+      "prediction": "周予安、沈知远",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "tkg:13",
+        "tkg:0",
+        "tkg:11",
+        "tkg:6",
+        "tkg:4"
+      ],
+      "gold_evidence": [
+        "tkg:0",
+        "tkg:13"
+      ],
+      "extra_queries": null
+    }
+  ],
+  "Dense-RAG": [
+    {
+      "qid": "tab_books_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "出版年大于 2005 年的书有哪些？",
+      "gold": [
+        "星海彼岸",
+        "风起云间",
+        "万物简录",
+        "银河信使",
+        "银月谜案",
+        "量子微光"
+      ],
+      "prediction": "风起云间、星海彼岸、量子微光",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:3",
+        "table:books:row:11",
+        "table:books:row:5",
+        "table:books:row:1",
+        "table:books:row:12"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:12",
+        "table:books:row:5",
+        "table:books:row:7",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_04",
+      "source": "table",
+      "category": "count",
+      "question": "体裁是小说的书有多少本？",
+      "gold": [
+        "5"
+      ],
+      "prediction": "4",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:8",
+        "table:books:row:3",
+        "table:books:row:5",
+        "table:books:row:11",
+        "table:books:row:10"
+      ],
+      "gold_evidence": [
+        "table:books:row:11",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:5",
+        "table:books:row:8"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_06",
+      "source": "table",
+      "category": "min",
+      "question": "所有书籍中最少的页数是多少？",
+      "gold": [
+        "191"
+      ],
+      "prediction": "210",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:7",
+        "table:books:row:12",
+        "table:books:row:6",
+        "table:books:row:8",
+        "table:books:row:4"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有书籍的平均页数是多少？",
+      "gold": [
+        "360.58"
+      ],
+      "prediction": "374",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:7",
+        "table:books:row:5",
+        "table:books:row:8",
+        "table:books:row:3",
+        "table:books:row:10"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是小说的书有多少本？",
+      "gold": [
+        "7"
+      ],
+      "prediction": "2",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:3",
+        "table:books:row:8",
+        "table:books:row:7",
+        "table:books:row:12",
+        "table:books:row:5"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "薪资高于 30000 的员工有哪些？",
+      "gold": [
+        "张伟",
+        "李娜",
+        "陈静",
+        "赵敏",
+        "吴磊",
+        "马超"
+      ],
+      "prediction": "张伟、马超、李娜",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:3",
+        "table:employees:row:1",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:4"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:5",
+        "table:employees:row:7",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_05",
+      "source": "table",
+      "category": "max",
+      "question": "所有员工中最高的薪资是多少？",
+      "gold": [
+        "55000"
+      ],
+      "prediction": "42000",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:8",
+        "table:employees:row:1",
+        "table:employees:row:10"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有员工的平均薪资是多少？",
+      "gold": [
+        "32083.33"
+      ],
+      "prediction": "37400",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:2",
+        "table:employees:row:1",
+        "table:employees:row:8",
+        "table:employees:row:5",
+        "table:employees:row:9"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是研发部的员工有多少人？",
+      "gold": [
+        "7"
+      ],
+      "prediction": "0",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:2",
+        "table:employees:row:12",
+        "table:employees:row:1",
+        "table:employees:row:9",
+        "table:employees:row:3"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "票房高于 10 亿的电影有哪些？",
+      "gold": [
+        "星海远征",
+        "灵珠闹海",
+        "孤狼行动",
+        "微光之城",
+        "碧海突围"
+      ],
+      "prediction": "碧海突围",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:movies:row:3",
+        "table:movies:row:10",
+        "table:movies:row:7",
+        "table:movies:row:11",
+        "table:movies:row:9"
+      ],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:11",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有电影的平均票房是多少？",
+      "gold": [
+        "20.75"
+      ],
+      "prediction": "30.02",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:movies:row:1",
+        "table:movies:row:3",
+        "table:movies:row:6",
+        "table:movies:row:5",
+        "table:movies:row:8"
+      ],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:10",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:2",
+        "table:movies:row:3",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6",
+        "table:movies:row:7",
+        "table:movies:row:8",
+        "table:movies:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是动作片的电影有多少部？",
+      "gold": [
+        "10"
+      ],
+      "prediction": "3",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:movies:row:5",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:6",
+        "table:movies:row:9"
+      ],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:10",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:2",
+        "table:movies:row:3",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6",
+        "table:movies:row:7",
+        "table:movies:row:8",
+        "table:movies:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_09",
+      "source": "kg",
+      "category": "intersection",
+      "question": "获得华光奖的人中，谁出生于云州？",
+      "gold": [
+        "沈知远",
+        "顾北辰"
+      ],
+      "prediction": "顾北辰",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:55",
+        "kg:t:27",
+        "kg:t:18",
+        "kg:t:22",
+        "kg:t:45"
+      ],
+      "gold_evidence": [
+        "kg:t:0",
+        "kg:t:18",
+        "kg:t:22",
+        "kg:t:27",
+        "kg:t:4",
+        "kg:t:45",
+        "kg:t:55"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_10",
+      "source": "kg",
+      "category": "intersection",
+      "question": "在星河科技任职的人中，谁的研究领域是人工智能？",
+      "gold": [
+        "江阔",
+        "沈知远"
+      ],
+      "prediction": "江阔",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:30",
+        "kg:t:21",
+        "kg:t:47",
+        "kg:t:56",
+        "kg:t:48"
+      ],
+      "gold_evidence": [
+        "kg:t:2",
+        "kg:t:21",
+        "kg:t:3",
+        "kg:t:30",
+        "kg:t:47",
+        "kg:t:48"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_11",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "陈一鸣的导师就读于哪所大学？",
+      "gold": [
+        "北辰大学"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:33",
+        "kg:t:29",
+        "kg:t:31",
+        "kg:t:30",
+        "kg:t:28"
+      ],
+      "gold_evidence": [
+        "kg:t:1",
+        "kg:t:33"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_12",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "林若溪的导师在哪里任职？",
+      "gold": [
+        "青川生物"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:11",
+        "kg:t:8",
+        "kg:t:9",
+        "kg:t:7",
+        "kg:t:6"
+      ],
+      "gold_evidence": [
+        "kg:t:11",
+        "kg:t:25"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_13",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "唐雪的导师就读于哪所大学？",
+      "gold": [
+        "北辰大学"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:44",
+        "kg:t:40",
+        "kg:t:42",
+        "kg:t:41",
+        "kg:t:39"
+      ],
+      "gold_evidence": [
+        "kg:t:13",
+        "kg:t:44"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_14",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "沈知远的导师出生于哪个城市？",
+      "gold": [
+        "云州"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:5",
+        "kg:t:0",
+        "kg:t:33",
+        "kg:t:50",
+        "kg:t:1"
+      ],
+      "gold_evidence": [
+        "kg:t:18",
+        "kg:t:5"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_15",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "沈知远任职的公司总部位于哪里？",
+      "gold": [
+        "云州"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:2",
+        "tkg:0",
+        "kg:t:0",
+        "kg:t:3",
+        "kg:t:1"
+      ],
+      "gold_evidence": [
+        "kg:t:2",
+        "kg:t:56"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_16",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "林若溪任职的公司总部位于哪里？",
+      "gold": [
+        "临海"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:8",
+        "kg:t:6",
+        "tkg:1",
+        "tkg:11",
+        "kg:t:9"
+      ],
+      "gold_evidence": [
+        "kg:t:57",
+        "kg:t:8"
+      ],
+      "extra_queries": null
+    }
+  ],
+  "Hybrid-RAG": [
+    {
+      "qid": "tab_books_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "出版年大于 2005 年的书有哪些？",
+      "gold": [
+        "星海彼岸",
+        "风起云间",
+        "万物简录",
+        "银河信使",
+        "银月谜案",
+        "量子微光"
+      ],
+      "prediction": "风起云间",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:5",
+        "table:books:row:4",
+        "table:books:row:3",
+        "table:books:row:8",
+        "table:books:row:6"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:12",
+        "table:books:row:5",
+        "table:books:row:7",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_04",
+      "source": "table",
+      "category": "count",
+      "question": "体裁是小说的书有多少本？",
+      "gold": [
+        "5"
+      ],
+      "prediction": "4",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:8",
+        "table:books:row:5",
+        "table:books:row:3",
+        "table:books:row:11",
+        "table:books:row:10"
+      ],
+      "gold_evidence": [
+        "table:books:row:11",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:5",
+        "table:books:row:8"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_06",
+      "source": "table",
+      "category": "min",
+      "question": "所有书籍中最少的页数是多少？",
+      "gold": [
+        "191"
+      ],
+      "prediction": "210",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:4",
+        "table:books:row:6",
+        "table:books:row:12",
+        "table:books:row:8",
+        "table:books:row:5"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有书籍的平均页数是多少？",
+      "gold": [
+        "360.58"
+      ],
+      "prediction": "395.6",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:5",
+        "table:books:row:4",
+        "table:books:row:8",
+        "table:books:row:10",
+        "table:books:row:7"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是小说的书有多少本？",
+      "gold": [
+        "7"
+      ],
+      "prediction": "0",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:8",
+        "table:books:row:3",
+        "table:books:row:5",
+        "table:books:row:11",
+        "table:books:row:2"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "薪资高于 30000 的员工有哪些？",
+      "gold": [
+        "张伟",
+        "李娜",
+        "陈静",
+        "赵敏",
+        "吴磊",
+        "马超"
+      ],
+      "prediction": "张伟、李娜、陈静",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:1",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:2",
+        "table:employees:row:5"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:5",
+        "table:employees:row:7",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_05",
+      "source": "table",
+      "category": "max",
+      "question": "所有员工中最高的薪资是多少？",
+      "gold": [
+        "55000"
+      ],
+      "prediction": "42000",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:2",
+        "table:employees:row:1",
+        "table:employees:row:3",
+        "table:employees:row:8",
+        "table:employees:row:5"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有员工的平均薪资是多少？",
+      "gold": [
+        "32083.33"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:1",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:5",
+        "table:employees:row:8"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是研发部的员工有多少人？",
+      "gold": [
+        "7"
+      ],
+      "prediction": "0",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:2",
+        "table:employees:row:1",
+        "table:employees:row:12",
+        "table:employees:row:3",
+        "table:employees:row:9"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "票房高于 10 亿的电影有哪些？",
+      "gold": [
+        "星海远征",
+        "灵珠闹海",
+        "孤狼行动",
+        "微光之城",
+        "碧海突围"
+      ],
+      "prediction": "星海远征",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:movies:row:10",
+        "table:movies:row:3",
+        "table:movies:row:1",
+        "table:movies:row:7",
+        "table:movies:row:12"
+      ],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:11",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有电影的平均票房是多少？",
+      "gold": [
+        "20.75"
+      ],
+      "prediction": "29.26",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:movies:row:1",
+        "table:movies:row:3",
+        "table:movies:row:9",
+        "table:movies:row:6",
+        "table:movies:row:5"
+      ],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:10",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:2",
+        "table:movies:row:3",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6",
+        "table:movies:row:7",
+        "table:movies:row:8",
+        "table:movies:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是动作片的电影有多少部？",
+      "gold": [
+        "10"
+      ],
+      "prediction": "3",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:movies:row:5",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:9",
+        "table:movies:row:6"
+      ],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:10",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:2",
+        "table:movies:row:3",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6",
+        "table:movies:row:7",
+        "table:movies:row:8",
+        "table:movies:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_09",
+      "source": "kg",
+      "category": "intersection",
+      "question": "获得华光奖的人中，谁出生于云州？",
+      "gold": [
+        "沈知远",
+        "顾北辰"
+      ],
+      "prediction": "顾北辰",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:27",
+        "kg:t:55",
+        "kg:t:22",
+        "kg:t:4",
+        "kg:t:18"
+      ],
+      "gold_evidence": [
+        "kg:t:0",
+        "kg:t:18",
+        "kg:t:22",
+        "kg:t:27",
+        "kg:t:4",
+        "kg:t:45",
+        "kg:t:55"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_10",
+      "source": "kg",
+      "category": "intersection",
+      "question": "在星河科技任职的人中，谁的研究领域是人工智能？",
+      "gold": [
+        "江阔",
+        "沈知远"
+      ],
+      "prediction": "江阔",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:21",
+        "kg:t:48",
+        "kg:t:30",
+        "kg:t:47",
+        "kg:t:3"
+      ],
+      "gold_evidence": [
+        "kg:t:2",
+        "kg:t:21",
+        "kg:t:3",
+        "kg:t:30",
+        "kg:t:47",
+        "kg:t:48"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_11",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "陈一鸣的导师就读于哪所大学？",
+      "gold": [
+        "北辰大学"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:29",
+        "kg:t:33",
+        "kg:t:30",
+        "kg:t:28",
+        "kg:t:31"
+      ],
+      "gold_evidence": [
+        "kg:t:1",
+        "kg:t:33"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_12",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "林若溪的导师在哪里任职？",
+      "gold": [
+        "青川生物"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:11",
+        "kg:t:8",
+        "kg:t:6",
+        "kg:t:9",
+        "kg:t:7"
+      ],
+      "gold_evidence": [
+        "kg:t:11",
+        "kg:t:25"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_13",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "唐雪的导师就读于哪所大学？",
+      "gold": [
+        "北辰大学"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:40",
+        "kg:t:44",
+        "kg:t:52",
+        "kg:t:41",
+        "kg:t:39"
+      ],
+      "gold_evidence": [
+        "kg:t:13",
+        "kg:t:44"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_14",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "沈知远的导师出生于哪个城市？",
+      "gold": [
+        "云州"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:0",
+        "kg:t:5",
+        "kg:t:50",
+        "kg:t:33",
+        "kg:t:1"
+      ],
+      "gold_evidence": [
+        "kg:t:18",
+        "kg:t:5"
+      ],
+      "extra_queries": null
+    }
+  ],
+  "Iterative-RAG": [
+    {
+      "qid": "tab_books_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "出版年大于 2005 年的书有哪些？",
+      "gold": [
+        "星海彼岸",
+        "风起云间",
+        "万物简录",
+        "银河信使",
+        "银月谜案",
+        "量子微光"
+      ],
+      "prediction": "风起云间、星海彼岸",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:5",
+        "table:books:row:4",
+        "table:books:row:3",
+        "table:books:row:8",
+        "table:books:row:6",
+        "table:books:row:2",
+        "table:books:row:1"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:12",
+        "table:books:row:5",
+        "table:books:row:7",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_06",
+      "source": "table",
+      "category": "min",
+      "question": "所有书籍中最少的页数是多少？",
+      "gold": [
+        "191"
+      ],
+      "prediction": "210",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:4",
+        "table:books:row:6",
+        "table:books:row:12",
+        "table:books:row:8",
+        "table:books:row:5",
+        "table:books:row:10",
+        "table:books:row:7"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有书籍的平均页数是多少？",
+      "gold": [
+        "360.58"
+      ],
+      "prediction": "365.7142857142857",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:5",
+        "table:books:row:4",
+        "table:books:row:8",
+        "table:books:row:10",
+        "table:books:row:7",
+        "table:books:row:6",
+        "table:books:row:12"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是小说的书有多少本？",
+      "gold": [
+        "7"
+      ],
+      "prediction": "4",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:8",
+        "table:books:row:3",
+        "table:books:row:5",
+        "table:books:row:11",
+        "table:books:row:2",
+        "table:books:row:4",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:12"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "薪资高于 30000 的员工有哪些？",
+      "gold": [
+        "张伟",
+        "李娜",
+        "陈静",
+        "赵敏",
+        "吴磊",
+        "马超"
+      ],
+      "prediction": "张伟、李娜、陈静、吴磊",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:1",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:2",
+        "table:employees:row:5",
+        "table:employees:row:9"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:5",
+        "table:employees:row:7",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有员工的平均薪资是多少？",
+      "gold": [
+        "32083.33"
+      ],
+      "prediction": "33000",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:1",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:5",
+        "table:employees:row:8",
+        "table:employees:row:9",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:4"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是研发部的员工有多少人？",
+      "gold": [
+        "7"
+      ],
+      "prediction": "2",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:2",
+        "table:employees:row:1",
+        "table:employees:row:12",
+        "table:employees:row:3",
+        "table:employees:row:9",
+        "table:employees:row:5",
+        "table:employees:row:8"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "票房高于 10 亿的电影有哪些？",
+      "gold": [
+        "星海远征",
+        "灵珠闹海",
+        "孤狼行动",
+        "微光之城",
+        "碧海突围"
+      ],
+      "prediction": "星海远征、孤狼行动",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:movies:row:10",
+        "table:movies:row:3",
+        "table:movies:row:1",
+        "table:movies:row:7",
+        "table:movies:row:12",
+        "table:movies:row:5",
+        "table:movies:row:8"
+      ],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:11",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有电影的平均票房是多少？",
+      "gold": [
+        "20.75"
+      ],
+      "prediction": "22.385714285714",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:movies:row:1",
+        "table:movies:row:3",
+        "table:movies:row:9",
+        "table:movies:row:6",
+        "table:movies:row:5",
+        "table:movies:row:12",
+        "table:movies:row:8"
+      ],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:10",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:2",
+        "table:movies:row:3",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6",
+        "table:movies:row:7",
+        "table:movies:row:8",
+        "table:movies:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是动作片的电影有多少部？",
+      "gold": [
+        "10"
+      ],
+      "prediction": "6",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:movies:row:5",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:9",
+        "table:movies:row:6",
+        "table:movies:row:1",
+        "table:movies:row:8",
+        "table:movies:row:3"
+      ],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:10",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:2",
+        "table:movies:row:3",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6",
+        "table:movies:row:7",
+        "table:movies:row:8",
+        "table:movies:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_09",
+      "source": "kg",
+      "category": "intersection",
+      "question": "获得华光奖的人中，谁出生于云州？",
+      "gold": [
+        "沈知远",
+        "顾北辰"
+      ],
+      "prediction": "顾北辰",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:27",
+        "kg:t:55",
+        "kg:t:22",
+        "kg:t:4",
+        "kg:t:18"
+      ],
+      "gold_evidence": [
+        "kg:t:0",
+        "kg:t:18",
+        "kg:t:22",
+        "kg:t:27",
+        "kg:t:4",
+        "kg:t:45",
+        "kg:t:55"
+      ],
+      "extra_queries": null
+    }
+  ],
+  "Hybrid-RAG-k12": [
+    {
+      "qid": "tab_books_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "出版年大于 2005 年的书有哪些？",
+      "gold": [
+        "星海彼岸",
+        "风起云间",
+        "万物简录",
+        "银河信使",
+        "银月谜案",
+        "量子微光"
+      ],
+      "prediction": "风起云间、时间拾遗、星海彼岸、量子微光、银月谜案、万物简录、银河信使",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:5",
+        "table:books:row:4",
+        "table:books:row:3",
+        "table:books:row:8",
+        "table:books:row:6",
+        "table:books:row:1",
+        "table:books:row:12",
+        "table:books:row:11",
+        "table:books:row:10",
+        "table:books:row:2",
+        "table:books:row:7",
+        "table:books:row:9"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:12",
+        "table:books:row:5",
+        "table:books:row:7",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_12",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "林若溪的导师在哪里任职？",
+      "gold": [
+        "青川生物"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:11",
+        "kg:t:8",
+        "kg:t:6",
+        "kg:t:9",
+        "kg:t:7",
+        "kg:t:10",
+        "tkg:1",
+        "tkg:11",
+        "kg:t:5",
+        "kg:t:33",
+        "kg:t:44",
+        "kg:t:50"
+      ],
+      "gold_evidence": [
+        "kg:t:11",
+        "kg:t:25"
+      ],
+      "extra_queries": null
+    }
+  ],
+  "Rerank-RAG": [
+    {
+      "qid": "tab_books_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有书籍的平均页数是多少？",
+      "gold": [
+        "360.58"
+      ],
+      "prediction": "364.875",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:5",
+        "table:books:row:4",
+        "table:books:row:8",
+        "table:books:row:10",
+        "table:books:row:7",
+        "table:books:row:6",
+        "table:books:row:3",
+        "table:books:row:12"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是小说的书有多少本？",
+      "gold": [
+        "7"
+      ],
+      "prediction": "3",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:12",
+        "table:books:row:7",
+        "table:books:row:4",
+        "table:books:row:6",
+        "table:books:row:10",
+        "table:books:row:9",
+        "table:books:row:1"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有员工的平均薪资是多少？",
+      "gold": [
+        "32083.33"
+      ],
+      "prediction": "33250",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:1",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:5",
+        "table:employees:row:8",
+        "table:employees:row:4",
+        "table:employees:row:9",
+        "table:employees:row:6"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有电影的平均票房是多少？",
+      "gold": [
+        "20.75"
+      ],
+      "prediction": "20.1625",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:movies:row:1",
+        "table:movies:row:3",
+        "table:movies:row:9",
+        "table:movies:row:6",
+        "table:movies:row:5",
+        "table:movies:row:12",
+        "table:movies:row:8",
+        "table:movies:row:7"
+      ],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:10",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:2",
+        "table:movies:row:3",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6",
+        "table:movies:row:7",
+        "table:movies:row:8",
+        "table:movies:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是动作片的电影有多少部？",
+      "gold": [
+        "10"
+      ],
+      "prediction": "8",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:movies:row:12",
+        "table:movies:row:9",
+        "table:movies:row:6",
+        "table:movies:row:4",
+        "table:movies:row:3",
+        "table:movies:row:1",
+        "table:movies:row:2",
+        "table:movies:row:7"
+      ],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:10",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:2",
+        "table:movies:row:3",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6",
+        "table:movies:row:7",
+        "table:movies:row:8",
+        "table:movies:row:9"
+      ],
+      "extra_queries": null
+    }
+  ],
+  "Decomp-RAG": [
+    {
+      "qid": "tab_books_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "出版年大于 2005 年的书有哪些？",
+      "gold": [
+        "星海彼岸",
+        "风起云间",
+        "万物简录",
+        "银河信使",
+        "银月谜案",
+        "量子微光"
+      ],
+      "prediction": "风起云间",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:5",
+        "table:books:row:4",
+        "table:books:row:3",
+        "table:books:row:8",
+        "table:books:row:6"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:12",
+        "table:books:row:5",
+        "table:books:row:7",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_03",
+      "source": "table",
+      "category": "multi_condition",
+      "question": "体裁是科幻且出版年大于 2005 年的书有哪些？",
+      "gold": [
+        "星海彼岸",
+        "银河信使"
+      ],
+      "prediction": "",
+      "status": "error",
+      "queries": [],
+      "retrieved_ids": [],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_06",
+      "source": "table",
+      "category": "min",
+      "question": "所有书籍中最少的页数是多少？",
+      "gold": [
+        "191"
+      ],
+      "prediction": "210",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:4",
+        "table:books:row:6",
+        "table:books:row:12",
+        "table:books:row:5",
+        "table:books:row:8",
+        "table:books:row:10"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有书籍的平均页数是多少？",
+      "gold": [
+        "360.58"
+      ],
+      "prediction": "395.6",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:5",
+        "table:books:row:4",
+        "table:books:row:8",
+        "table:books:row:10",
+        "table:books:row:7"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_books_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是小说的书有多少本？",
+      "gold": [
+        "7"
+      ],
+      "prediction": "3",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:books:row:12",
+        "table:books:row:3",
+        "table:books:row:8",
+        "table:books:row:6",
+        "table:books:row:5",
+        "table:books:row:2",
+        "table:books:row:4"
+      ],
+      "gold_evidence": [
+        "table:books:row:1",
+        "table:books:row:10",
+        "table:books:row:11",
+        "table:books:row:12",
+        "table:books:row:2",
+        "table:books:row:3",
+        "table:books:row:4",
+        "table:books:row:5",
+        "table:books:row:6",
+        "table:books:row:7",
+        "table:books:row:8",
+        "table:books:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "薪资高于 30000 的员工有哪些？",
+      "gold": [
+        "张伟",
+        "李娜",
+        "陈静",
+        "赵敏",
+        "吴磊",
+        "马超"
+      ],
+      "prediction": "张伟、李娜、陈静",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:1",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:2",
+        "table:employees:row:5"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:5",
+        "table:employees:row:7",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_05",
+      "source": "table",
+      "category": "max",
+      "question": "所有员工中最高的薪资是多少？",
+      "gold": [
+        "55000"
+      ],
+      "prediction": "42000",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:2",
+        "table:employees:row:1",
+        "table:employees:row:3",
+        "table:employees:row:8",
+        "table:employees:row:5"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有员工的平均薪资是多少？",
+      "gold": [
+        "32083.33"
+      ],
+      "prediction": "31400",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:1",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:5",
+        "table:employees:row:8"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_emp_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是研发部的员工有多少人？",
+      "gold": [
+        "7"
+      ],
+      "prediction": "2",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:employees:row:2",
+        "table:employees:row:1",
+        "table:employees:row:8",
+        "table:employees:row:3",
+        "table:employees:row:5",
+        "table:employees:row:12",
+        "table:employees:row:9"
+      ],
+      "gold_evidence": [
+        "table:employees:row:1",
+        "table:employees:row:10",
+        "table:employees:row:11",
+        "table:employees:row:12",
+        "table:employees:row:2",
+        "table:employees:row:3",
+        "table:employees:row:4",
+        "table:employees:row:5",
+        "table:employees:row:6",
+        "table:employees:row:7",
+        "table:employees:row:8",
+        "table:employees:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_02",
+      "source": "table",
+      "category": "lookup_by_number",
+      "question": "票房高于 10 亿的电影有哪些？",
+      "gold": [
+        "星海远征",
+        "灵珠闹海",
+        "孤狼行动",
+        "微光之城",
+        "碧海突围"
+      ],
+      "prediction": "碧海突围、星海远征",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:movies:row:11",
+        "table:movies:row:10",
+        "table:movies:row:3",
+        "table:movies:row:12",
+        "table:movies:row:7",
+        "table:movies:row:1"
+      ],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:11",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_07",
+      "source": "table",
+      "category": "mean",
+      "question": "所有电影的平均票房是多少？",
+      "gold": [
+        "20.75"
+      ],
+      "prediction": "29.26",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:movies:row:1",
+        "table:movies:row:3",
+        "table:movies:row:9",
+        "table:movies:row:6",
+        "table:movies:row:5"
+      ],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:10",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:2",
+        "table:movies:row:3",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6",
+        "table:movies:row:7",
+        "table:movies:row:8",
+        "table:movies:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "tab_mov_08",
+      "source": "table",
+      "category": "negation_count",
+      "question": "不是动作片的电影有多少部？",
+      "gold": [
+        "10"
+      ],
+      "prediction": "3",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "table:movies:row:5",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:9",
+        "table:movies:row:6"
+      ],
+      "gold_evidence": [
+        "table:movies:row:1",
+        "table:movies:row:10",
+        "table:movies:row:11",
+        "table:movies:row:12",
+        "table:movies:row:2",
+        "table:movies:row:3",
+        "table:movies:row:4",
+        "table:movies:row:5",
+        "table:movies:row:6",
+        "table:movies:row:7",
+        "table:movies:row:8",
+        "table:movies:row:9"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_09",
+      "source": "kg",
+      "category": "intersection",
+      "question": "获得华光奖的人中，谁出生于云州？",
+      "gold": [
+        "沈知远",
+        "顾北辰"
+      ],
+      "prediction": "顾北辰",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:55",
+        "kg:t:27",
+        "kg:t:22",
+        "kg:t:4",
+        "kg:t:32",
+        "kg:t:18",
+        "kg:t:45"
+      ],
+      "gold_evidence": [
+        "kg:t:0",
+        "kg:t:18",
+        "kg:t:22",
+        "kg:t:27",
+        "kg:t:4",
+        "kg:t:45",
+        "kg:t:55"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_10",
+      "source": "kg",
+      "category": "intersection",
+      "question": "在星河科技任职的人中，谁的研究领域是人工智能？",
+      "gold": [
+        "江阔",
+        "沈知远"
+      ],
+      "prediction": "江阔",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:21",
+        "kg:t:48",
+        "kg:t:3",
+        "kg:t:30",
+        "kg:t:47",
+        "kg:t:56"
+      ],
+      "gold_evidence": [
+        "kg:t:2",
+        "kg:t:21",
+        "kg:t:3",
+        "kg:t:30",
+        "kg:t:47",
+        "kg:t:48"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_11",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "陈一鸣的导师就读于哪所大学？",
+      "gold": [
+        "北辰大学"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:33",
+        "kg:t:31",
+        "kg:t:30",
+        "kg:t:29",
+        "kg:t:32",
+        "kg:t:28"
+      ],
+      "gold_evidence": [
+        "kg:t:1",
+        "kg:t:33"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_12",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "林若溪的导师在哪里任职？",
+      "gold": [
+        "青川生物"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:11",
+        "kg:t:8",
+        "kg:t:9",
+        "kg:t:6",
+        "kg:t:10",
+        "kg:t:7"
+      ],
+      "gold_evidence": [
+        "kg:t:11",
+        "kg:t:25"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_13",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "唐雪的导师就读于哪所大学？",
+      "gold": [
+        "北辰大学"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:44",
+        "kg:t:39",
+        "kg:t:42",
+        "kg:t:41",
+        "kg:t:43",
+        "kg:t:40",
+        "kg:t:52",
+        "kg:t:1"
+      ],
+      "gold_evidence": [
+        "kg:t:13",
+        "kg:t:44"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_14",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "沈知远的导师出生于哪个城市？",
+      "gold": [
+        "云州"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:5",
+        "kg:t:50",
+        "kg:t:33",
+        "kg:t:0",
+        "kg:t:1"
+      ],
+      "gold_evidence": [
+        "kg:t:18",
+        "kg:t:5"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_15",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "沈知远任职的公司总部位于哪里？",
+      "gold": [
+        "云州"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:2",
+        "kg:t:1",
+        "kg:t:0",
+        "kg:t:50",
+        "kg:t:5",
+        "kg:t:4",
+        "kg:t:3"
+      ],
+      "gold_evidence": [
+        "kg:t:2",
+        "kg:t:56"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_16",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "林若溪任职的公司总部位于哪里？",
+      "gold": [
+        "临海"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:8",
+        "tkg:1",
+        "kg:t:11",
+        "kg:t:9",
+        "kg:t:10",
+        "kg:t:6"
+      ],
+      "gold_evidence": [
+        "kg:t:57",
+        "kg:t:8"
+      ],
+      "extra_queries": null
+    }
+  ],
+  "TableStruct-RAG": [
+    {
+      "qid": "kg_09",
+      "source": "kg",
+      "category": "intersection",
+      "question": "获得华光奖的人中，谁出生于云州？",
+      "gold": [
+        "沈知远",
+        "顾北辰"
+      ],
+      "prediction": "顾北辰",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:27",
+        "kg:t:55",
+        "kg:t:22",
+        "kg:t:4",
+        "kg:t:18"
+      ],
+      "gold_evidence": [
+        "kg:t:0",
+        "kg:t:18",
+        "kg:t:22",
+        "kg:t:27",
+        "kg:t:4",
+        "kg:t:45",
+        "kg:t:55"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_10",
+      "source": "kg",
+      "category": "intersection",
+      "question": "在星河科技任职的人中，谁的研究领域是人工智能？",
+      "gold": [
+        "江阔",
+        "沈知远"
+      ],
+      "prediction": "江阔",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:21",
+        "kg:t:48",
+        "kg:t:30",
+        "kg:t:47",
+        "kg:t:3"
+      ],
+      "gold_evidence": [
+        "kg:t:2",
+        "kg:t:21",
+        "kg:t:3",
+        "kg:t:30",
+        "kg:t:47",
+        "kg:t:48"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_11",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "陈一鸣的导师就读于哪所大学？",
+      "gold": [
+        "北辰大学"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:29",
+        "kg:t:33",
+        "kg:t:30",
+        "kg:t:28",
+        "kg:t:31"
+      ],
+      "gold_evidence": [
+        "kg:t:1",
+        "kg:t:33"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_12",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "林若溪的导师在哪里任职？",
+      "gold": [
+        "青川生物"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:11",
+        "kg:t:8",
+        "kg:t:6",
+        "kg:t:9",
+        "kg:t:7"
+      ],
+      "gold_evidence": [
+        "kg:t:11",
+        "kg:t:25"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_13",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "唐雪的导师就读于哪所大学？",
+      "gold": [
+        "北辰大学"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:40",
+        "kg:t:44",
+        "kg:t:52",
+        "kg:t:41",
+        "kg:t:39"
+      ],
+      "gold_evidence": [
+        "kg:t:13",
+        "kg:t:44"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_14",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "沈知远的导师出生于哪个城市？",
+      "gold": [
+        "云州"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:0",
+        "kg:t:5",
+        "kg:t:50",
+        "kg:t:33",
+        "kg:t:1"
+      ],
+      "gold_evidence": [
+        "kg:t:18",
+        "kg:t:5"
+      ],
+      "extra_queries": null
+    }
+  ],
+  "RAG-Pro": [
+    {
+      "qid": "kg_11",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "陈一鸣的导师就读于哪所大学？",
+      "gold": [
+        "北辰大学"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:33"
+      ],
+      "gold_evidence": [
+        "kg:t:1",
+        "kg:t:33"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_12",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "林若溪的导师在哪里任职？",
+      "gold": [
+        "青川生物"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:11"
+      ],
+      "gold_evidence": [
+        "kg:t:11",
+        "kg:t:25"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_13",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "唐雪的导师就读于哪所大学？",
+      "gold": [
+        "北辰大学"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:44"
+      ],
+      "gold_evidence": [
+        "kg:t:13",
+        "kg:t:44"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_14",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "沈知远的导师出生于哪个城市？",
+      "gold": [
+        "云州"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:5"
+      ],
+      "gold_evidence": [
+        "kg:t:18",
+        "kg:t:5"
+      ],
+      "extra_queries": null
+    },
+    {
+      "qid": "kg_15",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "沈知远任职的公司总部位于哪里？",
+      "gold": [
+        "云州"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:2",
+        "tkg:0"
+      ],
+      "gold_evidence": [
+        "kg:t:2",
+        "kg:t:56"
+      ],
+      "extra_queries": null
+    }
+  ],
+  "RAG-Balanced": [
+    {
+      "qid": "kg_12",
+      "source": "kg",
+      "category": "two_hop",
+      "question": "林若溪的导师在哪里任职？",
+      "gold": [
+        "青川生物"
+      ],
+      "prediction": "无法回答",
+      "status": null,
+      "queries": [],
+      "retrieved_ids": [
+        "kg:t:11",
+        "kg:t:8",
+        "kg:t:6",
+        "kg:t:9",
+        "kg:t:7",
+        "kg:t:10",
+        "tkg:1",
+        "tkg:11",
+        "kg:t:5",
+        "kg:t:33",
+        "kg:t:44",
+        "kg:t:50"
+      ],
+      "gold_evidence": [
+        "kg:t:11",
+        "kg:t:25"
+      ],
+      "extra_queries": null
+    }
+  ],
+  "RAG-Pro-v2": [],
+  "RAG-OracleContext": [],
+  "TrustUQA-LLM": [],
+  "TrustUQA-OracleQuery": []
+}

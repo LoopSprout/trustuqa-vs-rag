@@ -1,0 +1,25 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "embed_model": "bge-m3",
+  "embed_base_url": "http://127.0.0.1:11434/v1",
+  "methods": [
+    "Hybrid-RAG-k12",
+    "Rerank-RAG",
+    "Decomp-RAG",
+    "TableStruct-RAG",
+    "RAG-Pro"
+  ],
+  "n_questions": 65,
+  "k": 5,
+  "max_attempts": 2,
+  "max_workers": 3,
+  "tag": "deepseek-v4.1-flash",
+  "elapsed_sec": 1055.2,
+  "dense_error": null,
+  "client_stats": {
+    "calls": 530,
+    "prompt_tokens": 218675,
+    "completion_tokens": 72905,
+    "latency": 2776.80761885643
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "methods": {
+    "TrustUQA-LLM": {
+      "label": "8 个示例",
+      "accuracy": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "answerable_acc": 1.0,
+      "unanswerable_acc": 1.0,
+      "prompt_tokens_per_q": 1058.7692307692307,
+      "completion_tokens_per_q": 170.52307692307693,
+      "tokens_per_q": 1229.2923076923078,
+      "latency_per_q": 4.792372520153339,
+      "latency_p95": 10.076177787780754,
+      "calls_per_q": 1.0615384615384615,
+      "status": {
+        "ok": 57,
+        "refusal": 4,
+        "empty": 3,
+        "error": 1
+      }
+    },
+    "TrustUQA-LLM-d2": {
+      "label": "2 个示例",
+      "accuracy": [
+        0.6615384615384615,
+        0.5538461538461539,
+        0.7692307692307693
+      ],
+      "answerable_acc": 0.6140350877192983,
+      "unanswerable_acc": 1.0,
+      "prompt_tokens_per_q": 799.6615384615385,
+      "completion_tokens_per_q": 362.6461538461538,
+      "tokens_per_q": 1162.3076923076924,
+      "latency_per_q": 8.16179984166072,
+      "latency_p95": 17.262037324905396,
+      "calls_per_q": 1.4,
+      "status": {
+        "ok": 35,
+        "error": 23,
+        "refusal": 5,
+        "empty": 2
+      }
+    },
+    "TrustUQA-LLM-d1": {
+      "label": "1 个示例",
+      "accuracy": [
+        0.6461538461538462,
+        0.5384615384615384,
+        0.7538461538461538
+      ],
+      "answerable_acc": 0.6140350877192983,
+      "unanswerable_acc": 0.875,
+      "prompt_tokens_per_q": 701.5384615384615,
+      "completion_tokens_per_q": 474.61538461538464,
+      "tokens_per_q": 1176.1538461538462,
+      "latency_per_q": 9.478180962342483,
+      "latency_p95": 23.47387142181396,
+      "calls_per_q": 1.4,
+      "status": {
+        "ok": 36,
+        "error": 23,
+        "refusal": 4,
+        "empty": 2
+      }
+    }
+  },
+  "paired_vs_full": {
+    "TrustUQA-LLM-d2": {
+      "diff": 0.3384615384615385,
+      "ci": [
+        0.23076923076923078,
+        0.4461538461538462
+      ],
+      "b": 22,
+      "c": 0,
+      "p": 4.76837158203125e-07
+    },
+    "TrustUQA-LLM-d1": {
+      "diff": 0.35384615384615387,
+      "ci": [
+        0.24615384615384617,
+        0.46153846153846156
+      ],
+      "b": 23,
+      "c": 0,
+      "p": 2.384185791015625e-07
+    }
+  }
+}

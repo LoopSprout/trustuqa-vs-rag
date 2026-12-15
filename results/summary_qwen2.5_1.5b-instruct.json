@@ -1,0 +1,1557 @@
+{
+  "model": "qwen2.5:1.5b-instruct",
+  "n_questions": 65,
+  "n_answerable": 57,
+  "n_unanswerable": 8,
+  "methods": {
+    "LLM-Direct": {
+      "accuracy": {
+        "mean": 0.1077,
+        "ci95": [
+          0.0462,
+          0.1846
+        ],
+        "n": 65
+      },
+      "accuracy_answerable": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 57
+      },
+      "accuracy_unanswerable": {
+        "mean": 0.875,
+        "ci95": [
+          0.625,
+          1.0
+        ],
+        "n": 8
+      },
+      "false_answer_rate_on_unanswerable": 0.125,
+      "refusal_rate_on_answerable": 0.8421,
+      "refusal_rate_on_unanswerable": 0.875,
+      "by_source": {
+        "table": {
+          "mean": 0.0741,
+          "ci95": [
+            0.0,
+            0.1852
+          ],
+          "n": 27
+        },
+        "kg": {
+          "mean": 0.1429,
+          "ci95": [
+            0.0,
+            0.2857
+          ],
+          "n": 21
+        },
+        "tkg": {
+          "mean": 0.1176,
+          "ci95": [
+            0.0,
+            0.2941
+          ],
+          "n": 17
+        }
+      },
+      "by_category": {
+        "count": {
+          "n": 5,
+          "acc": 0.0
+        },
+        "count_time": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "intersection": {
+          "n": 2,
+          "acc": 0.0
+        },
+        "lookup_by_category": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "lookup_by_number": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "max": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "max_time": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "mean": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "min": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "min_time": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "multi_condition": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "negation_count": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "one_hop": {
+          "n": 5,
+          "acc": 0.0
+        },
+        "one_hop_reverse": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "position_at_time": {
+          "n": 2,
+          "acc": 0.0
+        },
+        "start_end": {
+          "n": 4,
+          "acc": 0.0
+        },
+        "time_point": {
+          "n": 4,
+          "acc": 0.0
+        },
+        "two_hop": {
+          "n": 6,
+          "acc": 0.0
+        },
+        "unanswerable": {
+          "n": 8,
+          "acc": 0.875
+        }
+      },
+      "llm_calls_total": 65,
+      "llm_calls_per_question": 1.0,
+      "prompt_tokens_total": 5136,
+      "completion_tokens_total": 323,
+      "total_tokens": 5459,
+      "tokens_per_question": 84.0,
+      "llm_latency_total": 9.77,
+      "latency_per_question": 0.15,
+      "correct_count": 7,
+      "tokens_per_correct": 779.9,
+      "latency_per_correct": 1.396,
+      "status_counts": {
+        "n/a": 65
+      }
+    },
+    "BM25-RAG": {
+      "accuracy": {
+        "mean": 0.4462,
+        "ci95": [
+          0.3231,
+          0.5692
+        ],
+        "n": 65
+      },
+      "accuracy_answerable": {
+        "mean": 0.4211,
+        "ci95": [
+          0.2807,
+          0.5439
+        ],
+        "n": 57
+      },
+      "accuracy_unanswerable": {
+        "mean": 0.625,
+        "ci95": [
+          0.25,
+          0.875
+        ],
+        "n": 8
+      },
+      "false_answer_rate_on_unanswerable": 0.375,
+      "refusal_rate_on_answerable": 0.1579,
+      "refusal_rate_on_unanswerable": 0.625,
+      "by_source": {
+        "table": {
+          "mean": 0.1481,
+          "ci95": [
+            0.037,
+            0.2963
+          ],
+          "n": 27
+        },
+        "kg": {
+          "mean": 0.619,
+          "ci95": [
+            0.4286,
+            0.8095
+          ],
+          "n": 21
+        },
+        "tkg": {
+          "mean": 0.7059,
+          "ci95": [
+            0.4706,
+            0.8824
+          ],
+          "n": 17
+        }
+      },
+      "by_category": {
+        "count": {
+          "n": 5,
+          "acc": 0.4
+        },
+        "count_time": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "intersection": {
+          "n": 2,
+          "acc": 0.0
+        },
+        "lookup_by_category": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "lookup_by_number": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "max": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "max_time": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "mean": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "min": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "min_time": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "multi_condition": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "negation_count": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "one_hop": {
+          "n": 5,
+          "acc": 1.0
+        },
+        "one_hop_reverse": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "position_at_time": {
+          "n": 2,
+          "acc": 0.5
+        },
+        "start_end": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "time_point": {
+          "n": 4,
+          "acc": 0.5
+        },
+        "two_hop": {
+          "n": 6,
+          "acc": 0.8333
+        },
+        "unanswerable": {
+          "n": 8,
+          "acc": 0.625
+        }
+      },
+      "llm_calls_total": 65,
+      "llm_calls_per_question": 1.0,
+      "prompt_tokens_total": 21824,
+      "completion_tokens_total": 397,
+      "total_tokens": 22221,
+      "tokens_per_question": 341.9,
+      "llm_latency_total": 18.74,
+      "latency_per_question": 0.288,
+      "correct_count": 29,
+      "tokens_per_correct": 766.2,
+      "latency_per_correct": 0.646,
+      "status_counts": {
+        "n/a": 65
+      },
+      "evidence_complete_rate": {
+        "mean": 0.6491,
+        "ci95": [
+          0.5263,
+          0.7719
+        ],
+        "n": 57
+      },
+      "accuracy_given_complete_evidence": {
+        "mean": 0.5676,
+        "ci95": [
+          0.4054,
+          0.7297
+        ],
+        "n": 37
+      },
+      "accuracy_given_incomplete_evidence": {
+        "mean": 0.15,
+        "ci95": [
+          0.0,
+          0.3
+        ],
+        "n": 20
+      },
+      "correct_without_complete_evidence": 3,
+      "evidence_complete_rate_top5": {
+        "mean": 0.6491,
+        "ci95": [
+          0.5263,
+          0.7719
+        ],
+        "n": 57
+      }
+    },
+    "Dense-RAG": {
+      "accuracy": {
+        "mean": 0.3692,
+        "ci95": [
+          0.2615,
+          0.4923
+        ],
+        "n": 65
+      },
+      "accuracy_answerable": {
+        "mean": 0.3333,
+        "ci95": [
+          0.2105,
+          0.4561
+        ],
+        "n": 57
+      },
+      "accuracy_unanswerable": {
+        "mean": 0.625,
+        "ci95": [
+          0.25,
+          0.875
+        ],
+        "n": 8
+      },
+      "false_answer_rate_on_unanswerable": 0.375,
+      "refusal_rate_on_answerable": 0.1754,
+      "refusal_rate_on_unanswerable": 0.625,
+      "by_source": {
+        "table": {
+          "mean": 0.2593,
+          "ci95": [
+            0.1111,
+            0.4444
+          ],
+          "n": 27
+        },
+        "kg": {
+          "mean": 0.381,
+          "ci95": [
+            0.1905,
+            0.5714
+          ],
+          "n": 21
+        },
+        "tkg": {
+          "mean": 0.5294,
+          "ci95": [
+            0.2941,
+            0.7647
+          ],
+          "n": 17
+        }
+      },
+      "by_category": {
+        "count": {
+          "n": 5,
+          "acc": 0.4
+        },
+        "count_time": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "intersection": {
+          "n": 2,
+          "acc": 0.0
+        },
+        "lookup_by_category": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "lookup_by_number": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "max": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "max_time": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "mean": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "min": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "min_time": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "multi_condition": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "negation_count": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "one_hop": {
+          "n": 5,
+          "acc": 1.0
+        },
+        "one_hop_reverse": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "position_at_time": {
+          "n": 2,
+          "acc": 0.0
+        },
+        "start_end": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "time_point": {
+          "n": 4,
+          "acc": 0.5
+        },
+        "two_hop": {
+          "n": 6,
+          "acc": 0.3333
+        },
+        "unanswerable": {
+          "n": 8,
+          "acc": 0.625
+        }
+      },
+      "llm_calls_total": 65,
+      "llm_calls_per_question": 1.0,
+      "prompt_tokens_total": 21654,
+      "completion_tokens_total": 460,
+      "total_tokens": 22114,
+      "tokens_per_question": 340.2,
+      "llm_latency_total": 11.38,
+      "latency_per_question": 0.175,
+      "correct_count": 24,
+      "tokens_per_correct": 921.4,
+      "latency_per_correct": 0.474,
+      "status_counts": {
+        "n/a": 65
+      },
+      "evidence_complete_rate": {
+        "mean": 0.5789,
+        "ci95": [
+          0.4561,
+          0.7018
+        ],
+        "n": 57
+      },
+      "accuracy_given_complete_evidence": {
+        "mean": 0.4242,
+        "ci95": [
+          0.2424,
+          0.5758
+        ],
+        "n": 33
+      },
+      "accuracy_given_incomplete_evidence": {
+        "mean": 0.2083,
+        "ci95": [
+          0.0417,
+          0.375
+        ],
+        "n": 24
+      },
+      "correct_without_complete_evidence": 5,
+      "evidence_complete_rate_top5": {
+        "mean": 0.5789,
+        "ci95": [
+          0.4561,
+          0.7018
+        ],
+        "n": 57
+      }
+    },
+    "Hybrid-RAG": {
+      "accuracy": {
+        "mean": 0.4,
+        "ci95": [
+          0.2769,
+          0.5231
+        ],
+        "n": 65
+      },
+      "accuracy_answerable": {
+        "mean": 0.3684,
+        "ci95": [
+          0.2456,
+          0.4912
+        ],
+        "n": 57
+      },
+      "accuracy_unanswerable": {
+        "mean": 0.625,
+        "ci95": [
+          0.25,
+          0.875
+        ],
+        "n": 8
+      },
+      "false_answer_rate_on_unanswerable": 0.375,
+      "refusal_rate_on_answerable": 0.2105,
+      "refusal_rate_on_unanswerable": 0.625,
+      "by_source": {
+        "table": {
+          "mean": 0.1481,
+          "ci95": [
+            0.037,
+            0.2963
+          ],
+          "n": 27
+        },
+        "kg": {
+          "mean": 0.5714,
+          "ci95": [
+            0.3333,
+            0.7619
+          ],
+          "n": 21
+        },
+        "tkg": {
+          "mean": 0.5882,
+          "ci95": [
+            0.3529,
+            0.8235
+          ],
+          "n": 17
+        }
+      },
+      "by_category": {
+        "count": {
+          "n": 5,
+          "acc": 0.6
+        },
+        "count_time": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "intersection": {
+          "n": 2,
+          "acc": 0.5
+        },
+        "lookup_by_category": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "lookup_by_number": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "max": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "max_time": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "mean": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "min": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "min_time": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "multi_condition": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "negation_count": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "one_hop": {
+          "n": 5,
+          "acc": 1.0
+        },
+        "one_hop_reverse": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "position_at_time": {
+          "n": 2,
+          "acc": 0.0
+        },
+        "start_end": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "time_point": {
+          "n": 4,
+          "acc": 0.25
+        },
+        "two_hop": {
+          "n": 6,
+          "acc": 0.6667
+        },
+        "unanswerable": {
+          "n": 8,
+          "acc": 0.625
+        }
+      },
+      "llm_calls_total": 65,
+      "llm_calls_per_question": 1.0,
+      "prompt_tokens_total": 21633,
+      "completion_tokens_total": 356,
+      "total_tokens": 21989,
+      "tokens_per_question": 338.3,
+      "llm_latency_total": 10.64,
+      "latency_per_question": 0.164,
+      "correct_count": 26,
+      "tokens_per_correct": 845.7,
+      "latency_per_correct": 0.409,
+      "status_counts": {
+        "n/a": 65
+      },
+      "evidence_complete_rate": {
+        "mean": 0.614,
+        "ci95": [
+          0.4912,
+          0.7368
+        ],
+        "n": 57
+      },
+      "accuracy_given_complete_evidence": {
+        "mean": 0.4571,
+        "ci95": [
+          0.2857,
+          0.6286
+        ],
+        "n": 35
+      },
+      "accuracy_given_incomplete_evidence": {
+        "mean": 0.2273,
+        "ci95": [
+          0.0455,
+          0.4091
+        ],
+        "n": 22
+      },
+      "correct_without_complete_evidence": 5,
+      "evidence_complete_rate_top5": {
+        "mean": 0.614,
+        "ci95": [
+          0.4912,
+          0.7368
+        ],
+        "n": 57
+      }
+    },
+    "Iterative-RAG": {
+      "accuracy": {
+        "mean": 0.3846,
+        "ci95": [
+          0.2769,
+          0.5077
+        ],
+        "n": 65
+      },
+      "accuracy_answerable": {
+        "mean": 0.3509,
+        "ci95": [
+          0.2276,
+          0.4737
+        ],
+        "n": 57
+      },
+      "accuracy_unanswerable": {
+        "mean": 0.625,
+        "ci95": [
+          0.25,
+          0.875
+        ],
+        "n": 8
+      },
+      "false_answer_rate_on_unanswerable": 0.375,
+      "refusal_rate_on_answerable": 0.193,
+      "refusal_rate_on_unanswerable": 0.625,
+      "by_source": {
+        "table": {
+          "mean": 0.1481,
+          "ci95": [
+            0.037,
+            0.2963
+          ],
+          "n": 27
+        },
+        "kg": {
+          "mean": 0.5714,
+          "ci95": [
+            0.3333,
+            0.7619
+          ],
+          "n": 21
+        },
+        "tkg": {
+          "mean": 0.5294,
+          "ci95": [
+            0.2941,
+            0.7647
+          ],
+          "n": 17
+        }
+      },
+      "by_category": {
+        "count": {
+          "n": 5,
+          "acc": 0.6
+        },
+        "count_time": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "intersection": {
+          "n": 2,
+          "acc": 0.5
+        },
+        "lookup_by_category": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "lookup_by_number": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "max": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "max_time": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "mean": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "min": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "min_time": {
+          "n": 1,
+          "acc": 0.0
+        },
+        "multi_condition": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "negation_count": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "one_hop": {
+          "n": 5,
+          "acc": 1.0
+        },
+        "one_hop_reverse": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "position_at_time": {
+          "n": 2,
+          "acc": 0.0
+        },
+        "start_end": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "time_point": {
+          "n": 4,
+          "acc": 0.25
+        },
+        "two_hop": {
+          "n": 6,
+          "acc": 0.6667
+        },
+        "unanswerable": {
+          "n": 8,
+          "acc": 0.625
+        }
+      },
+      "llm_calls_total": 130,
+      "llm_calls_per_question": 2.0,
+      "prompt_tokens_total": 45131,
+      "completion_tokens_total": 885,
+      "total_tokens": 46016,
+      "tokens_per_question": 707.9,
+      "llm_latency_total": 29.98,
+      "latency_per_question": 0.461,
+      "correct_count": 25,
+      "tokens_per_correct": 1840.6,
+      "latency_per_correct": 1.199,
+      "status_counts": {
+        "n/a": 65
+      },
+      "evidence_complete_rate": {
+        "mean": 0.6491,
+        "ci95": [
+          0.5263,
+          0.7719
+        ],
+        "n": 57
+      },
+      "accuracy_given_complete_evidence": {
+        "mean": 0.4595,
+        "ci95": [
+          0.2973,
+          0.6216
+        ],
+        "n": 37
+      },
+      "accuracy_given_incomplete_evidence": {
+        "mean": 0.15,
+        "ci95": [
+          0.0,
+          0.3
+        ],
+        "n": 20
+      },
+      "correct_without_complete_evidence": 3,
+      "evidence_complete_rate_top5": {
+        "mean": 0.614,
+        "ci95": [
+          0.4912,
+          0.7368
+        ],
+        "n": 57
+      }
+    },
+    "RAG-OracleContext": {
+      "accuracy": {
+        "mean": 0.5846,
+        "ci95": [
+          0.4615,
+          0.7077
+        ],
+        "n": 65
+      },
+      "accuracy_answerable": {
+        "mean": 0.5263,
+        "ci95": [
+          0.386,
+          0.6491
+        ],
+        "n": 57
+      },
+      "accuracy_unanswerable": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 8
+      },
+      "false_answer_rate_on_unanswerable": 0.0,
+      "refusal_rate_on_answerable": 0.1404,
+      "refusal_rate_on_unanswerable": 1.0,
+      "by_source": {
+        "table": {
+          "mean": 0.3333,
+          "ci95": [
+            0.1852,
+            0.5185
+          ],
+          "n": 27
+        },
+        "kg": {
+          "mean": 0.8095,
+          "ci95": [
+            0.619,
+            0.9524
+          ],
+          "n": 21
+        },
+        "tkg": {
+          "mean": 0.7059,
+          "ci95": [
+            0.4706,
+            0.8824
+          ],
+          "n": 17
+        }
+      },
+      "by_category": {
+        "count": {
+          "n": 5,
+          "acc": 0.6
+        },
+        "count_time": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "intersection": {
+          "n": 2,
+          "acc": 0.0
+        },
+        "lookup_by_category": {
+          "n": 3,
+          "acc": 0.6667
+        },
+        "lookup_by_number": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "max": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "max_time": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "mean": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "min": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "min_time": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "multi_condition": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "negation_count": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "one_hop": {
+          "n": 5,
+          "acc": 1.0
+        },
+        "one_hop_reverse": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "position_at_time": {
+          "n": 2,
+          "acc": 0.5
+        },
+        "start_end": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "time_point": {
+          "n": 4,
+          "acc": 0.5
+        },
+        "two_hop": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "unanswerable": {
+          "n": 8,
+          "acc": 1.0
+        }
+      },
+      "llm_calls_total": 65,
+      "llm_calls_per_question": 1.0,
+      "prompt_tokens_total": 19264,
+      "completion_tokens_total": 370,
+      "total_tokens": 19634,
+      "tokens_per_question": 302.1,
+      "llm_latency_total": 11.12,
+      "latency_per_question": 0.171,
+      "correct_count": 38,
+      "tokens_per_correct": 516.7,
+      "latency_per_correct": 0.293,
+      "status_counts": {
+        "n/a": 65
+      },
+      "evidence_complete_rate": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 57
+      },
+      "accuracy_given_complete_evidence": {
+        "mean": 0.5263,
+        "ci95": [
+          0.386,
+          0.6491
+        ],
+        "n": 57
+      },
+      "accuracy_given_incomplete_evidence": null,
+      "correct_without_complete_evidence": 0,
+      "evidence_complete_rate_top5": {
+        "mean": 0.7193,
+        "ci95": [
+          0.5965,
+          0.8246
+        ],
+        "n": 57
+      }
+    },
+    "TrustUQA-LLM": {
+      "accuracy": {
+        "mean": 0.4923,
+        "ci95": [
+          0.3692,
+          0.6154
+        ],
+        "n": 65
+      },
+      "accuracy_answerable": {
+        "mean": 0.4211,
+        "ci95": [
+          0.2982,
+          0.5439
+        ],
+        "n": 57
+      },
+      "accuracy_unanswerable": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 8
+      },
+      "false_answer_rate_on_unanswerable": 0.0,
+      "refusal_rate_on_answerable": 0.4737,
+      "refusal_rate_on_unanswerable": 1.0,
+      "by_source": {
+        "table": {
+          "mean": 0.7407,
+          "ci95": [
+            0.5556,
+            0.8889
+          ],
+          "n": 27
+        },
+        "kg": {
+          "mean": 0.1905,
+          "ci95": [
+            0.0476,
+            0.381
+          ],
+          "n": 21
+        },
+        "tkg": {
+          "mean": 0.4706,
+          "ci95": [
+            0.2353,
+            0.7059
+          ],
+          "n": 17
+        }
+      },
+      "by_category": {
+        "count": {
+          "n": 5,
+          "acc": 0.8
+        },
+        "count_time": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "intersection": {
+          "n": 2,
+          "acc": 0.0
+        },
+        "lookup_by_category": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "lookup_by_number": {
+          "n": 3,
+          "acc": 0.3333
+        },
+        "max": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "max_time": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "mean": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "min": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "min_time": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "multi_condition": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "negation_count": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "one_hop": {
+          "n": 5,
+          "acc": 0.0
+        },
+        "one_hop_reverse": {
+          "n": 3,
+          "acc": 0.0
+        },
+        "position_at_time": {
+          "n": 2,
+          "acc": 0.5
+        },
+        "start_end": {
+          "n": 4,
+          "acc": 0.75
+        },
+        "time_point": {
+          "n": 4,
+          "acc": 0.0
+        },
+        "two_hop": {
+          "n": 6,
+          "acc": 0.0
+        },
+        "unanswerable": {
+          "n": 8,
+          "acc": 1.0
+        }
+      },
+      "llm_calls_total": 68,
+      "llm_calls_per_question": 1.046,
+      "prompt_tokens_total": 62232,
+      "completion_tokens_total": 2310,
+      "total_tokens": 64542,
+      "tokens_per_question": 993.0,
+      "llm_latency_total": 20.08,
+      "latency_per_question": 0.309,
+      "correct_count": 32,
+      "tokens_per_correct": 2016.9,
+      "latency_per_correct": 0.628,
+      "status_counts": {
+        "ok": 30,
+        "refusal": 34,
+        "error": 1
+      },
+      "execution": {
+        "answerable_ok": 30,
+        "answerable_total": 57,
+        "fallback_calls": 0,
+        "empty_calls": 0,
+        "error_calls": 1,
+        "refusal_calls": 34,
+        "status_counts": {
+          "ok": 30,
+          "refusal": 34,
+          "error": 1
+        }
+      }
+    },
+    "TrustUQA-OracleQuery": {
+      "accuracy": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 65
+      },
+      "accuracy_answerable": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 57
+      },
+      "accuracy_unanswerable": {
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "n": 8
+      },
+      "false_answer_rate_on_unanswerable": 0.0,
+      "refusal_rate_on_answerable": 0.0,
+      "refusal_rate_on_unanswerable": 1.0,
+      "by_source": {
+        "table": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n": 27
+        },
+        "kg": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n": 21
+        },
+        "tkg": {
+          "mean": 1.0,
+          "ci95": [
+            1.0,
+            1.0
+          ],
+          "n": 17
+        }
+      },
+      "by_category": {
+        "count": {
+          "n": 5,
+          "acc": 1.0
+        },
+        "count_time": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "intersection": {
+          "n": 2,
+          "acc": 1.0
+        },
+        "lookup_by_category": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "lookup_by_number": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "max": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "max_time": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "mean": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "min": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "min_time": {
+          "n": 1,
+          "acc": 1.0
+        },
+        "multi_condition": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "negation_count": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "one_hop": {
+          "n": 5,
+          "acc": 1.0
+        },
+        "one_hop_reverse": {
+          "n": 3,
+          "acc": 1.0
+        },
+        "position_at_time": {
+          "n": 2,
+          "acc": 1.0
+        },
+        "start_end": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "time_point": {
+          "n": 4,
+          "acc": 1.0
+        },
+        "two_hop": {
+          "n": 6,
+          "acc": 1.0
+        },
+        "unanswerable": {
+          "n": 8,
+          "acc": 1.0
+        }
+      },
+      "llm_calls_total": 0,
+      "llm_calls_per_question": 0.0,
+      "prompt_tokens_total": 0,
+      "completion_tokens_total": 0,
+      "total_tokens": 0,
+      "tokens_per_question": 0.0,
+      "llm_latency_total": 0.0,
+      "latency_per_question": 0.0,
+      "correct_count": 65,
+      "tokens_per_correct": 0.0,
+      "latency_per_correct": 0.0,
+      "status_counts": {
+        "ok": 57,
+        "unanswerable_oracle": 8
+      },
+      "execution": {
+        "answerable_ok": 57,
+        "answerable_total": 57,
+        "fallback_calls": 0,
+        "empty_calls": 0,
+        "error_calls": 0,
+        "refusal_calls": 0,
+        "status_counts": {
+          "ok": 57,
+          "unanswerable_oracle": 8
+        }
+      }
+    }
+  },
+  "retrieval": {
+    "BM25": {
+      "1": {
+        "recall": 0.3853,
+        "precision": 0.8596,
+        "hit": 0.8596,
+        "mrr": 0.8596,
+        "ndcg": 0.8596,
+        "complete": 0.193
+      },
+      "3": {
+        "recall": 0.7075,
+        "precision": 0.7018,
+        "hit": 1.0,
+        "mrr": 0.9211,
+        "ndcg": 0.9,
+        "complete": 0.5263
+      },
+      "5": {
+        "recall": 0.8119,
+        "precision": 0.5649,
+        "hit": 1.0,
+        "mrr": 0.9211,
+        "ndcg": 0.9141,
+        "complete": 0.6491
+      },
+      "8": {
+        "recall": 0.8877,
+        "precision": 0.4408,
+        "hit": 1.0,
+        "mrr": 0.9211,
+        "ndcg": 0.9179,
+        "complete": 0.7018
+      }
+    },
+    "Dense": {
+      "1": {
+        "recall": 0.4028,
+        "precision": 0.9123,
+        "hit": 0.9123,
+        "mrr": 0.9123,
+        "ndcg": 0.9123,
+        "complete": 0.1754
+      },
+      "3": {
+        "recall": 0.6777,
+        "precision": 0.6842,
+        "hit": 0.9649,
+        "mrr": 0.9357,
+        "ndcg": 0.8891,
+        "complete": 0.4912
+      },
+      "5": {
+        "recall": 0.7786,
+        "precision": 0.5474,
+        "hit": 1.0,
+        "mrr": 0.9444,
+        "ndcg": 0.9016,
+        "complete": 0.5789
+      },
+      "8": {
+        "recall": 0.8585,
+        "precision": 0.4408,
+        "hit": 1.0,
+        "mrr": 0.9444,
+        "ndcg": 0.9112,
+        "complete": 0.614
+      }
+    },
+    "Hybrid": {
+      "1": {
+        "recall": 0.3823,
+        "precision": 0.8947,
+        "hit": 0.8947,
+        "mrr": 0.8947,
+        "ndcg": 0.8947,
+        "complete": 0.1754
+      },
+      "3": {
+        "recall": 0.7134,
+        "precision": 0.7018,
+        "hit": 1.0,
+        "mrr": 0.9444,
+        "ndcg": 0.9076,
+        "complete": 0.5439
+      },
+      "5": {
+        "recall": 0.7932,
+        "precision": 0.5509,
+        "hit": 1.0,
+        "mrr": 0.9444,
+        "ndcg": 0.908,
+        "complete": 0.614
+      },
+      "8": {
+        "recall": 0.876,
+        "precision": 0.4452,
+        "hit": 1.0,
+        "mrr": 0.9444,
+        "ndcg": 0.9196,
+        "complete": 0.6667
+      }
+    }
+  },
+  "paired_vs_trustuqa_llm": {
+    "LLM-Direct": {
+      "accuracy_diff": 0.3846,
+      "diff_ci95": [
+        0.2615,
+        0.5077
+      ],
+      "mcnemar_b": 25,
+      "mcnemar_c": 0,
+      "mcnemar_p": 0.0
+    },
+    "BM25-RAG": {
+      "accuracy_diff": 0.0462,
+      "diff_ci95": [
+        -0.1231,
+        0.2154
+      ],
+      "mcnemar_b": 18,
+      "mcnemar_c": 15,
+      "mcnemar_p": 0.728332
+    },
+    "Dense-RAG": {
+      "accuracy_diff": 0.1231,
+      "diff_ci95": [
+        -0.0308,
+        0.2769
+      ],
+      "mcnemar_b": 19,
+      "mcnemar_c": 11,
+      "mcnemar_p": 0.200488
+    },
+    "Hybrid-RAG": {
+      "accuracy_diff": 0.0923,
+      "diff_ci95": [
+        -0.0769,
+        0.2615
+      ],
+      "mcnemar_b": 20,
+      "mcnemar_c": 14,
+      "mcnemar_p": 0.391528
+    },
+    "Iterative-RAG": {
+      "accuracy_diff": 0.1077,
+      "diff_ci95": [
+        -0.0769,
+        0.2769
+      ],
+      "mcnemar_b": 21,
+      "mcnemar_c": 14,
+      "mcnemar_p": 0.310505
+    },
+    "RAG-OracleContext": {
+      "accuracy_diff": -0.0923,
+      "diff_ci95": [
+        -0.2615,
+        0.0769
+      ],
+      "mcnemar_b": 13,
+      "mcnemar_c": 19,
+      "mcnemar_p": 0.377086
+    },
+    "TrustUQA-OracleQuery": {
+      "accuracy_diff": -0.5077,
+      "diff_ci95": [
+        -0.6308,
+        -0.3846
+      ],
+      "mcnemar_b": 0,
+      "mcnemar_c": 33,
+      "mcnemar_p": 0.0
+    }
+  },
+  "error_counts": {
+    "LLM-Direct": 58,
+    "BM25-RAG": 36,
+    "Dense-RAG": 41,
+    "Hybrid-RAG": 39,
+    "Iterative-RAG": 40,
+    "RAG-OracleContext": 27,
+    "TrustUQA-LLM": 33,
+    "TrustUQA-OracleQuery": 0
+  },
+  "tag": "qwen2.5_1.5b-instruct"
+}

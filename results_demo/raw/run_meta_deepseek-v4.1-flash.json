@@ -1,0 +1,23 @@
+{
+  "model": "deepseek-v4.1-flash",
+  "embed_model": "bge-m3",
+  "embed_base_url": "http://127.0.0.1:11434/v1",
+  "methods": [
+    "TrustUQA-LLM",
+    "TrustUQA-LLM-d2",
+    "TrustUQA-LLM-d1"
+  ],
+  "n_questions": 65,
+  "k": 5,
+  "max_attempts": 2,
+  "max_workers": 3,
+  "tag": "deepseek-v4.1-flash",
+  "elapsed_sec": 541.6,
+  "dense_error": null,
+  "client_stats": {
+    "calls": 251,
+    "prompt_tokens": 166398,
+    "completion_tokens": 65506,
+    "latency": 1458.1029660701752
+  }
+}

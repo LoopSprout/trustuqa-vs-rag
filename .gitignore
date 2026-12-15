@@ -1,0 +1,44 @@
+# Python / environment
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local secrets and OS/editor files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+
+# Temporary / cache / logs (never commit API keys, request logs or caches)
+*.log
+*.tmp
+*.out
+*.err
+~$*
+results/smoke_run/
+results/web_server.out
+results/web_server.err
+results/raw/embedding_cache_*.json
+results/raw/smoke_*.log
+results/raw/web_embed_cache.json
+results/raw/web_api_calls.jsonl
+
+# Local-only course reports, personal materials and report generators
+报告/
+REPORT.md
+docs/
+scripts/make_standard_report.py
+scripts/make_concise_report.py
+scripts/make_rigorous_report_figures.py
+results_rigorous/*_REPORT.md
+results_demo/*_REPORT.md
+results_cloud/*_REPORT.md
+results_cloud/compare_models.md
+results_cloud/summary_*.md
+results/summary*.md
+results/figures/
+results_cloud/figures/
+results_rigorous/figures/
+results_demo/figures/
