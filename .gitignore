@@ -42,3 +42,11 @@ results/figures/
 results_cloud/figures/
 results_rigorous/figures/
 results_demo/figures/
+
+# Original-dataset experiment: raw data and local secrets are not committed
+original_datasets/datasets/
+original_datasets/.cloud_key.txt
+original_datasets/results/*.bak*
+original_datasets/results/*.log
+original_datasets/results/sample_*.json
+original_datasets/__pycache__/

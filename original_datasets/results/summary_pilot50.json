@@ -1,0 +1,274 @@
+{
+  "tag": "pilot50",
+  "model": "deepseek-v4.1-flash",
+  "base_url": "https://opencode.ai/inference/go/openai/v1",
+  "n_questions": 200,
+  "datasets": {
+    "WTQ": {
+      "LLM-Direct": {
+        "n": 50,
+        "hit_rate": 0.06,
+        "correct_rate": 0.06,
+        "hit_ci95": [
+          0.0,
+          0.14
+        ],
+        "exact_rate": 0.06,
+        "status_counts": {
+          "ok": 46,
+          "empty": 4
+        },
+        "avg_tokens_per_q": 440.0,
+        "prompt_tokens_per_q": 80.2,
+        "completion_tokens_per_q": 359.9,
+        "tokens_per_correct": 7334.0,
+        "avg_latency_s": 11.4,
+        "p95_latency_s": 30.54
+      },
+      "RAG-Balanced": {
+        "n": 50,
+        "hit_rate": 0.86,
+        "correct_rate": 0.86,
+        "hit_ci95": [
+          0.76,
+          0.94
+        ],
+        "exact_rate": 0.86,
+        "status_counts": {
+          "ok": 50
+        },
+        "avg_tokens_per_q": 861.6,
+        "prompt_tokens_per_q": 755.1,
+        "completion_tokens_per_q": 106.5,
+        "tokens_per_correct": 1001.8,
+        "avg_latency_s": 7.73,
+        "p95_latency_s": 12.05
+      },
+      "TrustUQA-LLM": {
+        "n": 50,
+        "hit_rate": 0.62,
+        "correct_rate": 0.58,
+        "hit_ci95": [
+          0.44,
+          0.72
+        ],
+        "exact_rate": 0.58,
+        "status_counts": {
+          "ok": 43,
+          "error": 7
+        },
+        "avg_tokens_per_q": 3711.0,
+        "prompt_tokens_per_q": 2540.9,
+        "completion_tokens_per_q": 1170.2,
+        "tokens_per_correct": 5985.5,
+        "avg_latency_s": 22.15,
+        "p95_latency_s": 54.99
+      }
+    },
+    "WebQSP": {
+      "LLM-Direct": {
+        "n": 50,
+        "hit_rate": 0.34,
+        "correct_rate": 0.34,
+        "hit_ci95": [
+          0.22,
+          0.48
+        ],
+        "exact_rate": 0.16,
+        "status_counts": {
+          "ok": 50
+        },
+        "avg_tokens_per_q": 194.4,
+        "prompt_tokens_per_q": 77.2,
+        "completion_tokens_per_q": 117.2,
+        "tokens_per_correct": 571.7,
+        "avg_latency_s": 8.0,
+        "p95_latency_s": 16.17
+      },
+      "RAG-Balanced": {
+        "n": 50,
+        "hit_rate": 0.8,
+        "correct_rate": 0.8,
+        "hit_ci95": [
+          0.68,
+          0.9
+        ],
+        "exact_rate": 0.66,
+        "status_counts": {
+          "ok": 50
+        },
+        "avg_tokens_per_q": 973.4,
+        "prompt_tokens_per_q": 849.6,
+        "completion_tokens_per_q": 123.8,
+        "tokens_per_correct": 1216.8,
+        "avg_latency_s": 8.01,
+        "p95_latency_s": 11.59
+      },
+      "TrustUQA-LLM": {
+        "n": 50,
+        "hit_rate": 0.8,
+        "correct_rate": 0.8,
+        "hit_ci95": [
+          0.68,
+          0.9
+        ],
+        "exact_rate": 0.76,
+        "status_counts": {
+          "ok": 48,
+          "error": 2
+        },
+        "avg_tokens_per_q": 3856.3,
+        "prompt_tokens_per_q": 3051.9,
+        "completion_tokens_per_q": 804.4,
+        "tokens_per_correct": 4820.4,
+        "avg_latency_s": 19.62,
+        "p95_latency_s": 40.25
+      }
+    },
+    "MetaQA": {
+      "LLM-Direct": {
+        "n": 50,
+        "hit_rate": 0.44,
+        "correct_rate": 0.44,
+        "hit_ci95": [
+          0.3,
+          0.58
+        ],
+        "exact_rate": 0.06,
+        "status_counts": {
+          "ok": 47,
+          "empty": 3
+        },
+        "avg_tokens_per_q": 799.0,
+        "prompt_tokens_per_q": 82.2,
+        "completion_tokens_per_q": 716.8,
+        "tokens_per_correct": 1815.9,
+        "avg_latency_s": 16.07,
+        "p95_latency_s": 31.32
+      },
+      "RAG-Balanced": {
+        "n": 50,
+        "hit_rate": 0.76,
+        "correct_rate": 0.76,
+        "hit_ci95": [
+          0.64,
+          0.88
+        ],
+        "exact_rate": 0.46,
+        "status_counts": {
+          "ok": 50
+        },
+        "avg_tokens_per_q": 740.8,
+        "prompt_tokens_per_q": 537.5,
+        "completion_tokens_per_q": 203.3,
+        "tokens_per_correct": 974.8,
+        "avg_latency_s": 8.14,
+        "p95_latency_s": 13.94
+      },
+      "TrustUQA-LLM": {
+        "n": 50,
+        "hit_rate": 0.96,
+        "correct_rate": 0.96,
+        "hit_ci95": [
+          0.9,
+          1.0
+        ],
+        "exact_rate": 0.94,
+        "status_counts": {
+          "ok": 50
+        },
+        "avg_tokens_per_q": 2308.8,
+        "prompt_tokens_per_q": 2010.7,
+        "completion_tokens_per_q": 298.1,
+        "tokens_per_correct": 2405.0,
+        "avg_latency_s": 9.82,
+        "p95_latency_s": 21.37
+      }
+    },
+    "CronQuestion": {
+      "LLM-Direct": {
+        "n": 50,
+        "hit_rate": 0.26,
+        "correct_rate": 0.26,
+        "hit_ci95": [
+          0.14,
+          0.38
+        ],
+        "exact_rate": 0.14,
+        "status_counts": {
+          "ok": 44,
+          "empty": 6
+        },
+        "avg_tokens_per_q": 954.3,
+        "prompt_tokens_per_q": 82.6,
+        "completion_tokens_per_q": 871.8,
+        "tokens_per_correct": 3670.5,
+        "avg_latency_s": 18.89,
+        "p95_latency_s": 31.66
+      },
+      "RAG-Balanced": {
+        "n": 50,
+        "hit_rate": 0.5,
+        "correct_rate": 0.5,
+        "hit_ci95": [
+          0.36,
+          0.64
+        ],
+        "exact_rate": 0.42,
+        "status_counts": {
+          "ok": 50
+        },
+        "avg_tokens_per_q": 853.7,
+        "prompt_tokens_per_q": 592.6,
+        "completion_tokens_per_q": 261.2,
+        "tokens_per_correct": 1707.4,
+        "avg_latency_s": 9.9,
+        "p95_latency_s": 24.51
+      },
+      "TrustUQA-LLM": {
+        "n": 50,
+        "hit_rate": 0.94,
+        "correct_rate": 0.94,
+        "hit_ci95": [
+          0.86,
+          1.0
+        ],
+        "exact_rate": 0.88,
+        "status_counts": {
+          "ok": 48,
+          "error": 2
+        },
+        "avg_tokens_per_q": 2835.5,
+        "prompt_tokens_per_q": 2239.4,
+        "completion_tokens_per_q": 596.1,
+        "tokens_per_correct": 3016.5,
+        "avg_latency_s": 14.59,
+        "p95_latency_s": 30.28
+      }
+    }
+  },
+  "methods": {
+    "LLM-Direct": {
+      "n": 200,
+      "correct_rate": 0.275,
+      "avg_tokens_per_q": 596.9,
+      "avg_latency_s": 13.59
+    },
+    "RAG-Balanced": {
+      "n": 200,
+      "correct_rate": 0.73,
+      "avg_tokens_per_q": 857.4,
+      "avg_latency_s": 8.45
+    },
+    "TrustUQA-LLM": {
+      "n": 200,
+      "correct_rate": 0.82,
+      "avg_tokens_per_q": 3177.9,
+      "avg_latency_s": 16.55
+    }
+  },
+  "elapsed_sec": 1733.1,
+  "cloud_calls": 718,
+  "prompt_tokens": 686099,
+  "completion_tokens": 391093
+}

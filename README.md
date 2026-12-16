@@ -1,8 +1,8 @@
 # TrustUQA vs 主流检索方案：受控对照实验
 
-> AAAI-25 论文《TrustUQA: A Trustful Framework for Unified Structured Data Question Answering》方法复现与 RAG 对照实验：65 题全合成结构化数据问答基准、精简方法对比与少样本示例消融。
+> AAAI-25 论文《TrustUQA: A Trustful Framework for Unified Structured Data Question Answering》方法复现与 RAG 对照实验：65 题全合成结构化数据问答基准 + 300 题原始数据集补充实验、精简方法对比与少样本示例消融。
 
-本仓库只包含**代码、合成数据、复现脚本、单元测试与实验输出（JSON / JSONL）**；不包含课程报告、个人材料或任何 API 密钥。
+本仓库只包含**代码、合成数据、复现脚本、单元测试与脱敏实验输出（JSON / JSONL）**；不包含课程报告、个人材料或任何 API 密钥。
 
 ---
 
@@ -46,6 +46,19 @@ TrustUQA 用**条件图（Condition Graph, CG）**统一表示表格、知识图
 | 2 个 | 66.2% | [55.4, 76.9] | 800 / 363 | 1,162 | 8.16s |
 | 1 个 | 64.6% | [53.8, 75.4] | 702 / 475 | 1,176 | 9.48s |
 
+### 原始数据集补充实验（300 题，2026-12）
+
+在上述 65 题合成基准之外，另在论文官方处理后的 4 个原始数据集上做了云端正对照 pilot（WTQ / WebQSP / MetaQA / CronQuestion 各 75 题，两轮无重复抽样，共 300 题；WikiSQL 因缺少表格文件未纳入）。只比较 `LLM-Direct`、`RAG-Balanced`、`TrustUQA-LLM`：
+
+| 方法（n=300） | 总体正确率 | 95% CI | 平均 tokens/题 | 平均耗时/题 |
+|---|---:|---|---:|---:|
+| LLM-Direct | 26.0% | [21.0%, 31.0%] | 563 | 13.2s |
+| RAG-Balanced | 73.7% | [68.7%, 78.3%] | 855 | 8.5s |
+| **TrustUQA-LLM** | **81.0%** | [76.7%, 85.3%] | 3,207 | 16.8s |
+
+- 分数据集：WTQ 上 RAG 86.7% 显著高于 TrustUQA 50.7%；WebQSP 84.0% vs 80.0%（不显著）；MetaQA 96.0% vs 77.3%；CronQuestion 93.3% vs 50.7%。
+- 代码、结果与复现说明见 [`original_datasets/`](original_datasets/README.md)。原始数据集不随仓库提交，需按说明从官方压缩包解压到本地。
+
 ---
 
 ## 3. 仓库结构
@@ -85,7 +98,8 @@ trustuqa-vs-rag/
 ├── results_rigorous/            # 主实验：精简对照原始预测与汇总 JSON
 ├── results_demo/                # 少样本示例消融原始预测与汇总 JSON
 ├── results_cloud/               # 早期探索实验原始结果（仅作参考）
-└── results/                     # 本地 qwen2.5 试跑与早期实验（仅作参考）
+├── results/                     # 本地 qwen2.5 试跑与早期实验（仅作参考）
+└── original_datasets/           # 原始数据集补充实验（300 题）：脚本、结果与复现说明
 ```
 
 ---
